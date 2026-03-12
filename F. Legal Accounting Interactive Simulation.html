@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Accounting | Interactive Simulation — Actionstep Sales Academy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&display=swap');
+  :root {
+    --green:#024638; --navy:#171C29; --teal:#255C4E; --leaf:#74AA50;
+    --yellow:#FED141; --orange:#FF6900; --steel:#285780; --lblue:#7BA7BC;
+    --ltgreen:#E3F7E4; --ltblue:#E3F5F7; --gray:#F5F7F5; --border:#C8E0C8;
+    --text:#171C29; --mid:#4A5568; --white:#FFFFFF;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Red Hat Display',sans-serif; background:var(--navy); color:var(--text); min-height:100vh; }
+
+  header { background:var(--green); padding:0 40px; height:58px; display:flex; justify-content:space-between; align-items:center; border-bottom:4px solid var(--leaf); }
+  .logo { display:flex; align-items:center; gap:12px; }
+  .logo-mark { width:34px; height:34px; background:var(--teal); border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:900; color:white; }
+  .logo-text { font-size:17px; font-weight:700; color:white; }
+  .logo-text span { color:var(--leaf); }
+  .mod-tag { background:rgba(255,255,255,0.12); color:#A8D5A8; padding:4px 14px; border-radius:20px; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+
+  .main { max-width:1080px; margin:0 auto; padding:40px 20px; }
+  .hero { text-align:center; margin-bottom:44px; }
+  .hero h1 { font-size:40px; font-weight:900; color:white; margin-bottom:10px; letter-spacing:-0.5px; }
+  .hero p { color:#89B89A; font-size:15px; max-width:560px; margin:0 auto; }
+
+  /* TABS */
+  .tabs { display:flex; gap:4px; background:rgba(255,255,255,0.06); border-radius:12px; padding:5px; margin-bottom:32px; border:1px solid rgba(255,255,255,0.08); }
+  .tab-btn { flex:1; padding:11px 18px; border:none; background:transparent; color:#89B89A; font-family:'Red Hat Display',sans-serif; font-size:13px; font-weight:700; border-radius:8px; cursor:pointer; transition:all 0.2s; }
+  .tab-btn.active { background:var(--green); color:white; box-shadow:0 2px 10px rgba(0,0,0,0.3); }
+  .tab-btn:hover:not(.active) { color:white; }
+
+  .tab-panel { display:none; animation:up 0.28s ease; }
+  .tab-panel.vis { display:block; }
+  @keyframes up { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ===== TAB 1: FEATURE EXPLORER ===== */
+  .feature-grid { display:grid; grid-template-columns:260px 1fr; gap:0; background:white; border-radius:14px; overflow:hidden; box-shadow:0 20px 56px rgba(0,0,0,0.35); min-height:560px; }
+  .feature-nav { background:var(--green); padding:0; }
+  .feature-nav-item { padding:16px 22px; cursor:pointer; border-bottom:1px solid rgba(255,255,255,0.08); transition:all 0.18s; display:flex; align-items:center; gap:12px; }
+  .feature-nav-item:hover { background:rgba(255,255,255,0.08); }
+  .feature-nav-item.active { background:var(--teal); border-right:4px solid var(--yellow); }
+  .feature-nav-item .fn-icon { font-size:20px; }
+  .feature-nav-item .fn-label { font-size:13px; font-weight:700; color:white; }
+  .feature-nav-item .fn-sub { font-size:11px; color:rgba(255,255,255,0.6); margin-top:1px; }
+  .feature-content { padding:36px 40px; overflow-y:auto; }
+  .fc-badge { display:inline-block; background:var(--ltgreen); color:var(--green); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:4px 12px; border-radius:20px; margin-bottom:14px; }
+  .feature-content h2 { font-size:26px; font-weight:900; color:var(--green); margin-bottom:8px; line-height:1.25; }
+  .feature-content .tagline { font-size:14px; color:var(--mid); margin-bottom:24px; line-height:1.7; }
+  .benefit-list { list-style:none; margin-bottom:24px; }
+  .benefit-list li { display:flex; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); }
+  .benefit-list li:last-child { border-bottom:none; }
+  .b-check { width:22px; height:22px; background:var(--leaf); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; color:white; font-weight:900; flex-shrink:0; margin-top:1px; }
+  .b-text { font-size:13px; color:var(--mid); line-height:1.6; }
+  .b-text strong { color:var(--text); font-weight:700; display:block; margin-bottom:2px; }
+  .pitch-box { background:var(--ltgreen); border-left:4px solid var(--leaf); border-radius:0 8px 8px 0; padding:16px 20px; margin-top:20px; }
+  .pitch-box .pb-label { font-size:10px; text-transform:uppercase; letter-spacing:1.8px; color:var(--green); font-weight:700; margin-bottom:6px; }
+  .pitch-box p { font-size:13px; color:var(--green); font-weight:600; line-height:1.65; font-style:italic; }
+  .feature-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .chip { background:var(--gray); border:1px solid var(--border); border-radius:20px; padding:5px 14px; font-size:12px; font-weight:600; color:var(--mid); }
+
+  /* ===== TAB 2: SCENARIO PRACTICE ===== */
+  .scenario-header { background:white; border-radius:14px; padding:26px 32px; margin-bottom:20px; box-shadow:0 8px 28px rgba(0,0,0,0.2); display:flex; align-items:center; gap:20px; }
+  .scenario-icon { width:56px; height:56px; background:var(--green); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; }
+  .scenario-header h2 { font-size:22px; font-weight:900; color:var(--green); margin-bottom:4px; }
+  .scenario-header p { font-size:14px; color:var(--mid); line-height:1.6; }
+  .scenario-selector { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+  .scen-btn { background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.12); border-radius:10px; padding:16px; cursor:pointer; transition:all 0.2s; text-align:left; }
+  .scen-btn:hover { background:rgba(255,255,255,0.1); border-color:var(--leaf); }
+  .scen-btn.active { background:var(--green); border-color:var(--leaf); }
+  .scen-btn .sb-num { font-size:10px; text-transform:uppercase; letter-spacing:2px; color:var(--leaf); font-weight:700; margin-bottom:6px; }
+  .scen-btn.active .sb-num { color:var(--yellow); }
+  .scen-btn .sb-title { font-size:13px; font-weight:700; color:white; line-height:1.4; }
+  .scen-card { background:white; border-radius:14px; overflow:hidden; box-shadow:0 20px 56px rgba(0,0,0,0.35); }
+  .scen-situation { padding:28px 32px; border-bottom:1px solid var(--border); }
+  .scen-situation .sit-label { font-size:10px; text-transform:uppercase; letter-spacing:1.8px; color:var(--leaf); font-weight:700; margin-bottom:10px; }
+  .scen-situation .sit-text { font-size:15px; color:var(--text); line-height:1.8; }
+  .prospect-tag { display:inline-flex; align-items:center; gap:6px; background:var(--ltblue); border-radius:6px; padding:6px 12px; margin-bottom:14px; }
+  .prospect-tag span { font-size:12px; font-weight:700; color:var(--steel); }
+  .scen-objection { background:#FFF8F0; border-left:4px solid var(--orange); padding:16px 20px; margin:16px 0 0; border-radius:0 8px 8px 0; }
+  .scen-objection .obj-label { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--orange); font-weight:700; margin-bottom:6px; }
+  .scen-objection p { font-size:14px; color:#7A3200; font-style:italic; line-height:1.6; }
+  .response-choices { padding:24px 32px; border-bottom:1px solid var(--border); }
+  .rc-label { font-size:13px; font-weight:700; color:var(--mid); margin-bottom:14px; }
+  .choice { border:2px solid var(--border); border-radius:10px; padding:14px 18px; margin-bottom:10px; cursor:pointer; transition:all 0.2s; display:flex; align-items:flex-start; gap:12px; }
+  .choice:hover { border-color:var(--leaf); background:var(--ltgreen); }
+  .choice.selected-correct { border-color:#22C55E; background:#F0FFF4; }
+  .choice.selected-wrong { border-color:#EF4444; background:#FFF5F5; }
+  .choice.reveal-correct { border-color:#22C55E; background:#F0FFF4; }
+  .choice-letter { width:26px; height:26px; border-radius:50%; background:var(--gray); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--mid); flex-shrink:0; margin-top:1px; }
+  .choice.selected-correct .choice-letter { background:#22C55E; color:white; }
+  .choice.selected-wrong .choice-letter { background:#EF4444; color:white; }
+  .choice.reveal-correct .choice-letter { background:#22C55E; color:white; }
+  .choice-text { font-size:13px; color:var(--text); line-height:1.6; }
+  .feedback-box { padding:22px 32px; display:none; }
+  .feedback-box.vis { display:block; }
+  .fb-inner { border-radius:10px; padding:20px 22px; }
+  .fb-inner.correct { background:#F0FFF4; border:1.5px solid #86EFAC; }
+  .fb-inner.wrong { background:#FFF5F5; border:1.5px solid #FCA5A5; }
+  .fb-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .fb-icon { font-size:22px; }
+  .fb-title { font-size:15px; font-weight:900; }
+  .fb-inner.correct .fb-title { color:#15803D; }
+  .fb-inner.wrong .fb-title { color:#DC2626; }
+  .fb-body { font-size:13px; line-height:1.7; color:var(--mid); }
+  .fb-body strong { color:var(--text); }
+  .scen-footer { padding:16px 32px; background:var(--gray); display:flex; justify-content:space-between; align-items:center; }
+  .btn { padding:10px 22px; border-radius:8px; border:none; font-family:'Red Hat Display',sans-serif; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.18s; }
+  .btn-o { background:white; color:var(--green); border:1.5px solid var(--border); }
+  .btn-o:hover { border-color:var(--green); }
+  .btn-p { background:var(--green); color:white; }
+  .btn-p:hover { background:var(--teal); }
+  .btn-disabled { background:var(--gray); color:var(--mid); border:1.5px solid var(--border); cursor:not-allowed; }
+
+  /* ===== TAB 3: QUICK REFERENCE ===== */
+  .ref-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:24px; }
+  .ref-card { background:white; border-radius:14px; overflow:hidden; box-shadow:0 8px 28px rgba(0,0,0,0.2); }
+  .ref-card-hdr { padding:18px 22px; }
+  .ref-card-hdr h3 { font-size:15px; font-weight:900; color:white; }
+  .ref-card-hdr p { font-size:12px; color:rgba(255,255,255,0.7); margin-top:3px; }
+  .ref-card-body { padding:18px 22px; }
+  .ref-row { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); }
+  .ref-row:last-child { border-bottom:none; }
+  .ref-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+  .ref-row-text { font-size:13px; color:var(--mid); line-height:1.55; }
+  .ref-row-text strong { color:var(--text); font-weight:700; display:block; }
+  .compare-table { background:white; border-radius:14px; overflow:hidden; box-shadow:0 8px 28px rgba(0,0,0,0.2); }
+  .ct-hdr { display:grid; grid-template-columns:200px 1fr 1fr; background:var(--green); }
+  .ct-hdr div { padding:12px 18px; font-size:12px; font-weight:700; color:white; text-transform:uppercase; letter-spacing:1px; }
+  .ct-row { display:grid; grid-template-columns:200px 1fr 1fr; border-bottom:1px solid var(--border); }
+  .ct-row:last-child { border-bottom:none; }
+  .ct-row:nth-child(even) { background:var(--gray); }
+  .ct-cell { padding:12px 18px; font-size:13px; color:var(--mid); line-height:1.5; }
+  .ct-cell:first-child { font-weight:700; color:var(--text); }
+  .ct-cell .yes { color:#15803D; font-weight:700; }
+  .ct-cell .no { color:#DC2626; font-weight:700; }
+  .objection-bank { background:white; border-radius:14px; overflow:hidden; box-shadow:0 8px 28px rgba(0,0,0,0.2); margin-top:20px; }
+  .ob-hdr { background:var(--orange); padding:18px 24px; }
+  .ob-hdr h3 { font-size:15px; font-weight:900; color:white; }
+  .ob-hdr p { font-size:12px; color:rgba(255,255,255,0.8); margin-top:3px; }
+  .ob-item { padding:16px 24px; border-bottom:1px solid var(--border); }
+  .ob-item:last-child { border-bottom:none; }
+  .ob-q { font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px; display:flex; gap:8px; align-items:flex-start; }
+  .ob-q::before { content:"❓"; font-size:14px; flex-shrink:0; margin-top:1px; }
+  .ob-a { font-size:13px; color:var(--mid); line-height:1.65; display:flex; gap:8px; align-items:flex-start; }
+  .ob-a::before { content:"💡"; font-size:14px; flex-shrink:0; margin-top:1px; }
+  .progress-bar { height:4px; background:rgba(255,255,255,0.1); border-radius:2px; margin-bottom:8px; }
+  .progress-fill { height:100%; background:var(--leaf); border-radius:2px; transition:width 0.3s; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">A</div>
+    <div class="logo-text">Action<span>step</span> Academy</div>
+  </div>
+  <div class="mod-tag">Legal Accounting Add-On</div>
+</header>
+
+<div class="main">
+  <div class="hero">
+    <h1>Legal Accounting — Interactive Simulation</h1>
+    <p>Master the features, value proposition, and objection handling for Actionstep's standalone Legal Accounting product.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('explorer', this)">🏦 Feature Explorer</button>
+    <button class="tab-btn" onclick="switchTab('scenarios', this)">🎯 Scenario Practice</button>
+    <button class="tab-btn" onclick="switchTab('reference', this)">📋 Quick Reference</button>
+  </div>
+
+  <!-- TAB 1: FEATURE EXPLORER -->
+  <div id="tab-explorer" class="tab-panel vis">
+    <div class="feature-grid">
+      <nav class="feature-nav">
+        <div class="feature-nav-item active" onclick="showFeature('trust', this)">
+          <div class="fn-icon">🔒</div>
+          <div>
+            <div class="fn-label">Trust Accounting</div>
+            <div class="fn-sub">Compliance & IOLTA</div>
+          </div>
+        </div>
+        <div class="feature-nav-item" onclick="showFeature('time', this)">
+          <div class="fn-icon">⏱️</div>
+          <div>
+            <div class="fn-label">Time & Expense Tracking</div>
+            <div class="fn-sub">AI-powered timekeeping</div>
+          </div>
+        </div>
+        <div class="feature-nav-item" onclick="showFeature('billing', this)">
+          <div class="fn-icon">📄</div>
+          <div>
+            <div class="fn-label">Billing & Invoicing</div>
+            <div class="fn-sub">Bill faster, earn more</div>
+          </div>
+        </div>
+        <div class="feature-nav-item" onclick="showFeature('payments', this)">
+          <div class="fn-icon">💳</div>
+          <div>
+            <div class="fn-label">Online Payments</div>
+            <div class="fn-sub">Get paid faster</div>
+          </div>
+        </div>
+        <div class="feature-nav-item" onclick="showFeature('reporting', this)">
+          <div class="fn-icon">📊</div>
+          <div>
+            <div class="fn-label">Financial Reporting</div>
+            <div class="fn-sub">100+ custom reports</div>
+          </div>
+        </div>
+        <div class="feature-nav-item" onclick="showFeature('ledger', this)">
+          <div class="fn-icon">📒</div>
+          <div>
+            <div class="fn-label">General Ledger</div>
+            <div class="fn-sub">Full operational accounting</div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="feature-content" id="feature-content">
+        <!-- Content loaded by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SCENARIO PRACTICE -->
+  <div id="tab-scenarios" class="tab-panel">
+    <div class="scenario-header">
+      <div class="scenario-icon">🎭</div>
+      <div>
+        <h2>Sales Scenario Practice</h2>
+        <p>Real prospect conversations around Legal Accounting. Pick your response and get instant coaching feedback.</p>
+      </div>
+    </div>
+
+    <div class="scenario-selector">
+      <button class="scen-btn active" onclick="loadScenario(0, this)">
+        <div class="sb-num">Scenario 01</div>
+        <div class="sb-title">The QuickBooks Loyalist</div>
+      </button>
+      <button class="scen-btn" onclick="loadScenario(1, this)">
+        <div class="sb-num">Scenario 02</div>
+        <div class="sb-title">The Trust-Stressed Partner</div>
+      </button>
+      <button class="scen-btn" onclick="loadScenario(2, this)">
+        <div class="sb-num">Scenario 03</div>
+        <div class="sb-title">The Time-Loss Skeptic</div>
+      </button>
+      <button class="scen-btn" onclick="loadScenario(3, this)">
+        <div class="sb-num">Scenario 04</div>
+        <div class="sb-title">The Compliance-Worried PM</div>
+      </button>
+      <button class="scen-btn" onclick="loadScenario(4, this)">
+        <div class="sb-num">Scenario 05</div>
+        <div class="sb-title">The Price Objector</div>
+      </button>
+      <button class="scen-btn" onclick="loadScenario(5, this)">
+        <div class="sb-num">Scenario 06</div>
+        <div class="sb-title">The "We're Fine" Firm</div>
+      </button>
+    </div>
+
+    <div class="scen-card">
+      <div class="scen-situation" id="scen-situation"><!-- JS --></div>
+      <div class="response-choices" id="scen-choices"><!-- JS --></div>
+      <div class="feedback-box" id="scen-feedback"><!-- JS --></div>
+      <div class="scen-footer">
+        <span style="font-size:12px;color:var(--mid);font-weight:600;" id="scen-progress">Scenario 1 of 6</span>
+        <button class="btn btn-p" id="next-btn" onclick="nextScenario()" style="display:none;">Next Scenario →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: QUICK REFERENCE -->
+  <div id="tab-reference" class="tab-panel">
+    <div class="ref-grid">
+      <div class="ref-card">
+        <div class="ref-card-hdr" style="background:var(--green);">
+          <h3>🏛️ Trust Accounting — Key Features</h3>
+          <p>Know these cold for demo conversations</p>
+        </div>
+        <div class="ref-card-body">
+          <div class="ref-row">
+            <div class="ref-dot" style="background:var(--leaf);"></div>
+            <div class="ref-row-text"><strong>Three-Way Reconciliation</strong>Automatically reconciles bank statement, trust ledger, and client ledger simultaneously.</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-dot" style="background:var(--leaf);"></div>
+            <div class="ref-row-text"><strong>IOLTA Compliance</strong>Built-in regional settings for every US jurisdiction and Canadian law society requirements.</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-dot" style="background:var(--leaf);"></div>
+            <div class="ref-row-text"><strong>Trust Requests</strong>Pre-enter transactions for review and approval by another staff member before processing.</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-dot" style="background:var(--leaf);"></div>
+            <div class="ref-row-text"><strong>Audit-Ready Reports</strong>Built-in audit trail reports: matter balances, reconciliation summaries, stale balances, lockups.</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-dot" style="background:var(--leaf);"></div>
+            <div class="ref-row-text"><strong>Trust Templates</strong>Compliant documentation templates — customizable with firm branding.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-card-hdr" style="background:var(--steel);">
+          <h3>⏱️ Time & Billing — Key Features</h3>
+          <p>Revenue-capture talking points</p>
+        </div>
+        <div class="ref-card-body">
+          <div class="ref-row">
+            <div class="ref-dot" style="background:var(--lblue);"></div>
+            <div class="ref-row-text"><strong>AI Time Suggestions</strong>Actionstep's AI detects activity and suggests time entries automatically — no missed billable time.</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-dot" style="background:var(--lblue);"></div>
+            <div class="ref-row-text"><strong>Multi-Timer Support</strong>Run multiple simultaneous timers across different matters and switch between them in one click.</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-dot" style="background:var(--lblue);"></div>
+            <div class="ref-row-text"><strong>Activity Codes</strong>Pre-defined codes auto-fill descriptions and rate sheets — dramatically reduces entry time.</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-dot" style="background:var(--lblue);"></div>
+            <div class="ref-row-text"><strong>Flexible Billing Models</strong>Hourly, fixed fee, retainer, and recurring billing — all within one invoice workflow.</div>
+          </div>
+          <div class="ref-row">
+            <div class="ref-dot" style="background:var(--lblue);"></div>
+            <div class="ref-row-text"><strong>Automated Pre-Bills</strong>Auto-generate draft invoices for review before sending — cut billing admin time dramatically.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="compare-table" style="margin-bottom:20px;">
+      <div style="background:var(--teal);padding:18px 22px;">
+        <h3 style="font-size:15px;font-weight:900;color:white;">Actionstep Legal Accounting vs. Generic Alternatives</h3>
+        <p style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:3px;">Use this to articulate differentiation when prospects mention QuickBooks, Xero, or "our current system"</p>
+      </div>
+      <div class="ct-hdr">
+        <div>Capability</div>
+        <div>Actionstep Legal Accounting</div>
+        <div>Generic Accounting (QB/Xero)</div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-cell">Trust Accounting</div>
+        <div class="ct-cell"><span class="yes">✓ Built-in</span> — three-way recon, IOLTA, audit trails, trust templates</div>
+        <div class="ct-cell"><span class="no">✗ Not included</span> — requires expensive add-on or manual workarounds</div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-cell">Matter-Based Billing</div>
+        <div class="ct-cell"><span class="yes">✓ Native</span> — invoices linked directly to matters, clients, and fee earners</div>
+        <div class="ct-cell"><span class="no">✗ Not designed</span> for matter-centric legal billing structures</div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-cell">AI Time Capture</div>
+        <div class="ct-cell"><span class="yes">✓ AI-powered</span> — auto-suggestions based on activity, one-click timer to timesheet</div>
+        <div class="ct-cell"><span class="no">✗ Manual entry</span> — no AI assistance, no legal-specific activity code support</div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-cell">Jurisdictional Compliance</div>
+        <div class="ct-cell"><span class="yes">✓ Automatic</span> — built-in regional settings for all 50 states + Canadian law societies</div>
+        <div class="ct-cell"><span class="no">✗ Generic</span> — no awareness of bar association or law society requirements</div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-cell">Practice Management Integration</div>
+        <div class="ct-cell"><span class="yes">✓ Native integration</span> with Actionstep PM — single platform, always in sync</div>
+        <div class="ct-cell"><span class="no">✗ Separate systems</span> — requires manual reconciliation or costly integration projects</div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-cell">Legal-Specific Reporting</div>
+        <div class="ct-cell"><span class="yes">✓ 100+ reports</span> — WIP, AR aging, trust positions, matter balances, productivity</div>
+        <div class="ct-cell"><span class="no">✗ Generic reports</span> — P&L and balance sheet only; no legal-specific insight</div>
+      </div>
+    </div>
+
+    <!-- Objection Bank -->
+    <div class="objection-bank">
+      <div class="ob-hdr">
+        <h3>⚡ Legal Accounting Objection Bank</h3>
+        <p>Quick-reference responses for the most common pushback in Legal Accounting conversations</p>
+      </div>
+      <div class="ob-item">
+        <div class="ob-q">"We already use QuickBooks — it works fine for us."</div>
+        <div class="ob-a">QuickBooks is a great general accounting tool, but it wasn't built for law firms. Does it handle three-way trust reconciliation or flag IOLTA compliance issues automatically? Most firms that say QB "works fine" are spending extra hours at month-end manually reconciling trust — and carrying compliance risk they may not even see. Actionstep eliminates that entirely.</div>
+      </div>
+      <div class="ob-item">
+        <div class="ob-q">"Our current system is good enough — we're not losing money."</div>
+        <div class="ob-a">Actually, most firms don't know how much they're losing until they see the data. The average lawyer leaves 10–15% of billable time unrecorded without AI time suggestions. And manual billing processes create delays that extend DSO by weeks. Can I show you what your revenue picture might look like with automated time capture?</div>
+      </div>
+      <div class="ob-item">
+        <div class="ob-q">"We have a bookkeeper who handles all of this."</div>
+        <div class="ob-a">That's great — Actionstep actually makes your bookkeeper significantly faster and more accurate. Three-way reconciliation that used to take a day can take minutes. Your bookkeeper can focus on high-value work instead of chasing time entries or manually building trust reports. Think of it as giving your bookkeeper a legal accounting co-pilot.</div>
+      </div>
+      <div class="ob-item">
+        <div class="ob-q">"We're worried about a big data migration."</div>
+        <div class="ob-a">That's a fair concern. Actionstep has an implementation team that handles the migration process — including your chart of accounts, trust ledger history, and open invoices. Most firms are fully operational within weeks, not months. We can also stage the go-live so your bookkeeper is never flying blind.</div>
+      </div>
+      <div class="ob-item">
+        <div class="ob-q">"Can't we just use the accounting features in our current practice management software?"</div>
+        <div class="ob-a">Many practice management platforms bolt on lightweight accounting as an afterthought. Actionstep Legal Accounting is a full, standalone system — general ledger, audit-ready trust accounting, 100+ financial reports — that can also integrate natively with Actionstep Practice Management. It's not a feature; it's a complete financial platform.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main -->
+
+<script>
+// ===== FEATURE EXPLORER DATA =====
+const features = {
+  trust: {
+    badge: "Compliance Feature",
+    title: "Trust Accounting",
+    tagline: "Protect client funds and stay compliant with local trust accounting rules. Perform three-way trust reconciliations, manage multiple trust accounts, and generate trust reports with ease. Trusted by hundreds of law firms across North America.",
+    benefits: [
+      { title: "Three-Way Reconciliation", text: "Automatically reconciles your bank statement, transaction register, and client trust ledger simultaneously — flagging discrepancies instantly." },
+      { title: "IOLTA & Jurisdictional Compliance", text: "Built-in regional settings for all 50 state bars and Canadian law societies. Compliance is automatic, not manual." },
+      { title: "Trust Requests & Approvals", text: "Pre-enter trust transactions for review by a senior staff member before funds actually move. Adds an audit layer without slowing operations." },
+      { title: "Audit-Ready Reports at All Times", text: "Matter balances, reconciliation summaries, stale balances, transfer journals — all available in one click, anytime auditors call." },
+      { title: "Trust Templates with Firm Branding", text: "Built-in compliant document templates that can be customized to match your firm's own brand identity." },
+    ],
+    pitch: "\"Our trust accounting is purpose-built for law firms — not adapted from generic accounting. That means compliance features come standard, and three-way reconciliation that used to take a day now takes minutes.\"",
+    chips: ["IOLTA Compliance", "Three-Way Recon", "Multi-Trust Accounts", "Audit Trails", "Trust Templates", "Pay Bill from Trust"]
+  },
+  time: {
+    badge: "Revenue Capture Feature",
+    title: "Time & Expense Tracking",
+    tagline: "Never miss a billable minute. Actionstep's AI-powered timekeeping detects your activity and auto-suggests time entries — so lawyers capture revenue they'd otherwise leave on the table.",
+    benefits: [
+      { title: "AI Time Suggestions", text: "Smart AI monitors your work activity and automatically suggests time entries with the right matter, description, and rate — no manual memory required." },
+      { title: "One-Click Multi-Timer", text: "Start and stop timers from any screen, run multiple simultaneous timers, and convert any timer to a timesheet entry in a single click." },
+      { title: "Activity Codes for Speed", text: "Pre-defined activity codes auto-fill descriptions and select the right rate sheet — turning a 3-minute entry into a 10-second one." },
+      { title: "Timesheet Dashboard", text: "Daily and monthly view with a progress bar showing how much of each day has been tracked — gives lawyers immediate visibility into utilization." },
+      { title: "Expense Tracking", text: "Easily record client disbursements and firm costs alongside time entries — ensuring complete, reimbursable billing with no missed line items." },
+    ],
+    pitch: "\"Most firms don't realize how much billable time slips through the cracks every day. Actionstep's AI tracks your activity in the background and catches what human memory misses — it's the difference between billing 7.5 hours or 8.5 hours, every day, for every fee earner.\"",
+    chips: ["AI Time Suggestions", "Multi-Timer", "Activity Codes", "Timesheet View", "Expense Tracking", "Productivity Reports"]
+  },
+  billing: {
+    badge: "Cash Flow Feature",
+    title: "Billing & Invoicing",
+    tagline: "Bill smarter and earn more. Actionstep's legal billing engine automates the full process — from time capture through invoice approval to final payment — with compliance built in at every step.",
+    benefits: [
+      { title: "Automated Pre-Bill Generation", text: "Drafts are auto-generated from approved time entries and sent for internal review before they reach the client — eliminating billing errors at the source." },
+      { title: "Flexible Billing Models", text: "Hourly, fixed fee, retainer, contingency, or recurring — all within one system with matter-specific billing arrangements." },
+      { title: "Bulk Billing for Efficiency", text: "Generate and send hundreds of invoices simultaneously at month-end with a single action — built for high-volume billing cycles." },
+      { title: "eBilling & LEDES Compliance", text: "Built-in support for electronic billing formats required by insurance companies and corporate clients — no manual reformatting." },
+      { title: "Collections Management", text: "Real-time debtor reports, automated client payment reminders, and aged receivables tracking to reduce DSO and improve cash flow." },
+    ],
+    pitch: "\"We see firms consistently reduce their billing cycle by 30–40% when they move to Actionstep. Pre-bill automation alone eliminates the back-and-forth that kills month-end — and automated reminders mean your bookkeeper stops chasing invoices.\"",
+    chips: ["Pre-Bill Drafts", "Bulk Billing", "Fixed Fee / Retainer", "eBilling / LEDES", "Collections Reminders", "Split Billing"]
+  },
+  payments: {
+    badge: "Client Experience Feature",
+    title: "Secure Online Payments",
+    tagline: "Get paid faster with frictionless online payment processing built for law firms. Clients pay directly from their invoice link — no portals to set up, no paper checks to track.",
+    benefits: [
+      { title: "Multiple Payment Methods", text: "Credit cards, debit cards, ACH/e-checks, and recurring retainer payments — all in one integrated payment solution." },
+      { title: "Available in All 50 State Bars", text: "Actionstep's payment processing is fully compliant with every state bar's trust accounting and IOLTA payment rules." },
+      { title: "Automatic Payment Links on Invoices", text: "Every invoice includes a secure payment link — clients pay the moment they receive their bill, dramatically cutting DSO." },
+      { title: "Client Portal Payments", text: "Clients can review and pay invoices 24/7 directly through the Actionstep client portal without calling the firm." },
+      { title: "PCI Compliance & Fraud Protection", text: "Bank-grade encryption, address verification, and CVV checks — protecting both firm and client on every transaction." },
+    ],
+    pitch: "\"The firms using Actionstep's online payments typically see a 20–30% reduction in days sales outstanding within the first quarter. When clients can click and pay from their email, they do.\"",
+    chips: ["Credit Card / ACH", "All 50 State Bars", "Auto Payment Links", "Client Portal Pay", "PCI Compliant", "Recurring Retainer"]
+  },
+  reporting: {
+    badge: "Visibility Feature",
+    title: "Financial Reporting",
+    tagline: "100+ custom financial reports designed specifically for law firm operations — not generic P&L reports adapted from accounting software built for retail.",
+    benefits: [
+      { title: "Trust & Client Accounting Reports", text: "Reconciliation summaries, trust position by matter, stale balance reports, client ledger statements — all audit-ready and one-click accessible." },
+      { title: "WIP & AR Aging", text: "Real-time work-in-progress and accounts receivable aging dashboards — giving managing partners the visibility they need to act early." },
+      { title: "Productivity Statements", text: "Track billable hours, realization rates, and revenue per fee earner across any time period — identify your top performers and hidden inefficiencies." },
+      { title: "Financial Trend Analysis", text: "Visualize P&L, revenue recognition, and expense trends over time — so leadership can make strategic decisions from actual data." },
+      { title: "Export & Share with Leadership", text: "Export to PDF or Excel and share directly with partners, CFOs, or external accountants — no manual report building required." },
+    ],
+    pitch: "\"Managing partners at most firms are making gut-feel decisions because their reports are two weeks stale and buried in spreadsheets. Actionstep gives you real-time visibility into trust positions, AR aging, and fee earner performance — so you can manage the business, not just respond to it.\"",
+    chips: ["WIP Dashboard", "AR Aging", "Trust Reports", "Productivity Reports", "P&L Statements", "100+ Custom Reports"]
+  },
+  ledger: {
+    badge: "Foundation Feature",
+    title: "General Ledger & Operational Accounting",
+    tagline: "A complete operational accounting system designed from the ground up for law firms — not a generic bookkeeping tool with a legal label slapped on it.",
+    benefits: [
+      { title: "Law-Firm-Structured Chart of Accounts", text: "Pre-configured chart of accounts aligned to legal industry standards — firms aren't starting from scratch or adapting retail accounting structures." },
+      { title: "Accounts Payable & Vendor Management", text: "Full vendor invoice management, payment processing, and check/ACH disbursement — handling the firm's operational financial obligations." },
+      { title: "Budget Management", text: "Set and track budgets at the firm or matter level — with real-time variance reporting to keep spending in check." },
+      { title: "Banking & Bank Reconciliation", text: "Connect bank accounts and reconcile automatically — not just trust accounts but all firm operating accounts in one view." },
+      { title: "Integration with Practice Management", text: "When used with Actionstep PM, financial data flows seamlessly between systems — no double-entry, no data mismatch, no reconciliation headaches." },
+    ],
+    pitch: "\"Actionstep Legal Accounting isn't QuickBooks with a law firm skin — it's a full accounting system that speaks legal from day one. The chart of accounts, the billing structure, the trust module — all purpose-built, not bolted on.\"",
+    chips: ["General Ledger", "Accounts Payable", "Bank Reconciliation", "Budget Tracking", "Vendor Management", "PM Integration"]
+  }
+};
+
+function showFeature(key, el) {
+  const f = features[key];
+  const content = document.getElementById('feature-content');
+  content.innerHTML = `
+    <div class="fc-badge">${f.badge}</div>
+    <h2>${f.title}</h2>
+    <p class="tagline">${f.tagline}</p>
+    <ul class="benefit-list">
+      ${f.benefits.map(b => `
+        <li>
+          <div class="b-check">✓</div>
+          <div class="b-text"><strong>${b.title}</strong>${b.text}</div>
+        </li>
+      `).join('')}
+    </ul>
+    <div class="pitch-box">
+      <div class="pb-label">💬 Rep Talking Point</div>
+      <p>${f.pitch}</p>
+    </div>
+    <div class="feature-chips">${f.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+  `;
+  document.querySelectorAll('.feature-nav-item').forEach(item => item.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+// Initialize first feature
+showFeature('trust');
+
+// ===== SCENARIO DATA =====
+const scenarios = [
+  {
+    num: 1, title: "The QuickBooks Loyalist",
+    prospect: "Sarah Chen | Managing Partner | 12-attorney litigation firm",
+    situation: "You're in a discovery call with Sarah, who runs a busy litigation firm. She mentioned they've used QuickBooks for 9 years and the firm's bookkeeper handles month-end reconciliation. You asked about their trust accounting process.",
+    objection: "\"QuickBooks does everything we need. We've been using it for 9 years without any major issues. I don't see why we'd change what's working.\"",
+    choices: [
+      { text: "QuickBooks is a great tool — but it wasn't designed for law firms. Can I ask: how long does your bookkeeper spend on three-way trust reconciliation each month? Most firms we work with spend 1–2 full days on something Actionstep does automatically in minutes.", correct: true },
+      { text: "QuickBooks actually has some serious compliance gaps for law firms. You could be at risk without even knowing it.", correct: false },
+      { text: "That's totally fair — QuickBooks is a great product. Let me just show you a quick demo and you can decide if Actionstep adds enough value.", correct: false },
+      { text: "You might be losing significant revenue every month without realizing it. Let me tell you about all the features you're missing.", correct: false }
+    ],
+    feedback: {
+      correct: "Excellent! You validated their choice (avoiding defensiveness), then pivoted to a specific pain point — trust reconciliation time — using a quantified question. You're uncovering the hidden cost of 'working fine' without attacking their decision. This is the right discovery move.",
+      wrong: [
+        "Close, but leading with 'compliance gaps' and 'risk' can feel like fear-mongering before you've established credibility. Build curiosity about a specific pain first, then introduce risk framing if they lean in.",
+        "Offering a demo this early when they've said they're happy is premature. You haven't established why they'd want to see one. Uncover a pain point first — then a demo becomes their idea, not yours.",
+        "Never lead with feature comparison when a prospect says they're satisfied. This approach makes you sound like a salesperson, not an advisor. Ask about their current process first."
+      ]
+    }
+  },
+  {
+    num: 2, title: "The Trust-Stressed Partner",
+    prospect: "Marcus Rivera | Partner | 6-attorney estate planning firm",
+    situation: "Marcus reached out after your SDR made initial contact. He mentioned the firm just had a bar association audit that flagged some trust accounting issues. He's clearly stressed and looking for a solution fast.",
+    objection: "\"We had an audit last month and they found discrepancies in our trust reconciliation. Our current software just doesn't generate the reports they need. How does Actionstep actually handle this?\"",
+    choices: [
+      { text: "Actionstep has 100+ financial reports — I can send you the full list and you can see what matches your audit requirements.", correct: false },
+      { text: "That sounds really stressful. Can you tell me more about what specifically the auditors flagged? I want to make sure I show you exactly the right things — because Actionstep has several audit-ready features but I want to focus on what matters most for your situation.", correct: true },
+      { text: "Actionstep does three-way trust reconciliation automatically. Every transaction has a full audit trail. You'd pass any audit.", correct: false },
+      { text: "We have a lot of clients who've had audit issues. Let me set up a full demo next week so you can see everything we offer.", correct: false }
+    ],
+    feedback: {
+      correct: "Perfect response. You showed empathy first ('that sounds stressful'), then used a discovery question to understand the specific pain before jumping to features. This earns trust and ensures you demonstrate the right capabilities — not just throw features at them. This is elite-level selling.",
+      wrong: [
+        "Sending a feature list is impersonal and puts the work on the prospect. You have a highly motivated buyer in front of you — engage them directly. Ask what they need, then show exactly that.",
+        "You know the answer — but rushing to solution before fully understanding their specific audit findings risks showing the wrong things. You also lose the discovery opportunity. Take the extra 2 minutes to understand their exact situation first.",
+        "Pushing to a 'full demo next week' when someone just described an active compliance crisis misreads urgency. This prospect needs to feel heard and see a fast path to resolution. Get into specifics now."
+      ]
+    }
+  },
+  {
+    num: 3, title: "The Time-Loss Skeptic",
+    prospect: "Jennifer Park | Office Manager | 8-attorney family law firm",
+    situation: "Jennifer manages operations for a family law firm. You've been talking about time tracking and she's resistant. The attorneys manually enter their time at the end of each day.",
+    objection: "\"Our attorneys are pretty good about entering their time. I don't think we're losing that much. The partners aren't going to change how they work just for a software feature.\"",
+    choices: [
+      { text: "AI time suggestions are one of the most popular features we have — your attorneys are going to love it once they see it.", correct: false },
+      { text: "I hear you — change is hard, especially for partners. But research consistently shows that manual end-of-day time entry results in 15–20% underreporting compared to real-time capture. On an 8-attorney firm billing $400/hr, that's potentially $200K+ in annual revenue that doesn't get billed. Would it be worth 10 minutes to look at the math together?", correct: true },
+      { text: "Actually, most firms think they're not losing time until they do the analysis. You'd be surprised how much slips through.", correct: false },
+      { text: "Let me show you what the time tracking module looks like — I think once you see how easy it is, the partners will be on board.", correct: false }
+    ],
+    feedback: {
+      correct: "Outstanding. You acknowledged the objection without caving, then made the pain tangible and quantified with a specific financial example. Ending with 'would it be worth 10 minutes to look at the math?' is a soft, low-pressure next step that most rational buyers will accept. You've moved from skepticism to curiosity.",
+      wrong: [
+        "Leading with 'attorneys are going to love it' is wishful thinking and doesn't address the real objection — that she doesn't believe they're losing time. Meet the skepticism with data, not enthusiasm.",
+        "Vague 'you'd be surprised' language isn't persuasive. Prospects need specific numbers and a concrete framing of the risk, not vague hints that they might be wrong.",
+        "Jumping to a demo before they believe there's a problem is the classic mistake. They'll watch politely and not move forward. Establish that there's a problem worth solving first."
+      ]
+    }
+  },
+  {
+    num: 4, title: "The Compliance-Worried PM",
+    prospect: "David Okonkwo | Practice Manager | 20-attorney multi-practice firm",
+    situation: "David's firm has offices in 3 states and is growing. He's specifically asking about whether Actionstep handles the different trust accounting rules across jurisdictions — their current system doesn't.",
+    objection: "\"We have trust accounts in Texas, California, and New York. Each state has different IOLTA rules. Our current software treats all three the same and we have to manually adjust. Does Actionstep actually handle this automatically?\"",
+    choices: [
+      { text: "Yes — Actionstep has built-in regional settings for all 50 state bars and handles jurisdiction-specific trust accounting rules automatically. Each account can be configured to the specific requirements of its state bar. Can I show you how that's set up?", correct: true },
+      { text: "We definitely support multiple states. I'll need to check with our implementation team on the specific details for Texas, California, and New York, but I'm confident we can handle it.", correct: false },
+      { text: "Yes, Actionstep handles all US jurisdictions. We've helped hundreds of law firms with trust accounting compliance.", correct: false },
+      { text: "Great question — let me set up a call with our compliance specialist who can walk through the specific rules for each state.", correct: false }
+    ],
+    feedback: {
+      correct: "Direct, confident, and accurate — then immediately offered a demonstration of the specific capability they asked about. You answered the question without hedging, and the invitation to see it live moves the deal forward. This is exactly the right approach when you know the answer.",
+      wrong: [
+        "Never say 'I'll need to check' on a core product capability when the prospect has specifically identified it as their pain. This erodes confidence and delays momentum. Know this answer cold — and if you truly don't, loop in a technical resource immediately on the same call.",
+        "You answered correctly but then stopped. Always follow a capability confirmation with an offer to demonstrate or a discovery question. 'We've helped hundreds of firms' is okay but leaving without a next action is a wasted moment.",
+        "Deferring to a specialist when you can answer the question yourself signals uncertainty and adds unnecessary friction. Answer confidently, demonstrate live, and escalate only if the prospect needs deeper technical depth."
+      ]
+    }
+  },
+  {
+    num: 5, title: "The Price Objector",
+    prospect: "Lisa Thompson | Administrator | 4-attorney small firm",
+    situation: "You've had a good discovery call with Lisa. The firm currently uses QuickBooks and has acknowledged pain around trust accounting and billing speed. You've just shared high-level pricing.",
+    objection: "\"That's a lot more than we're paying for QuickBooks right now. We're a small firm — we just can't justify that kind of increase in overhead.\"",
+    choices: [
+      { text: "I understand — pricing is always a consideration. Let me see what I can do on the price and come back to you.", correct: false },
+      { text: "That's a fair concern. Let me help you think about this differently. You're currently paying X for QuickBooks. But earlier you told me your bookkeeper spends 2 days on trust reconciliation each month — what does that time cost? And if your attorneys are missing 10% of billable time, what does that cost? In most cases, Actionstep pays for itself in the first quarter from time savings and recovered revenue alone.", correct: true },
+      { text: "We do have some flexibility on pricing. What budget are you working with and we can see what we can do.", correct: false },
+      { text: "I hear you on the cost. Let me send you our ROI calculator and a case study so you can review before our next call.", correct: false }
+    ],
+    feedback: {
+      correct: "This is textbook value selling. You didn't apologize for the price, you didn't discount, and you didn't panic. Instead, you used the discovery information they already gave you to reframe the cost as an investment with a calculable return. This is the most effective response to a price objection — tie your price to their own pain.",
+      wrong: [
+        "Immediately offering to reduce price signals that your list price was never real — and trains the buyer that pressure = discounts. You haven't even defended the value yet. Never concede on price before articulating ROI.",
+        "Opening your budget conversation before establishing value puts you in a weak negotiating position. Get the value established first, then have the commercial discussion. Going to budget first often kills deals that ROI would have saved.",
+        "Sending materials is a delay tactic that extends the sales cycle without moving the deal forward. You have the discovery information to make the ROI case right now, in this conversation. Use it."
+      ]
+    }
+  },
+  {
+    num: 6, title: "The 'We're Fine' Firm",
+    prospect: "Robert Ng | Managing Partner | 10-attorney corporate law firm",
+    situation: "Robert agreed to the call as a favor to a partner who referred you. He's polite but clearly thinks everything is running well. He's told you twice that things are 'fine.'",
+    objection: "\"Look, I appreciate you reaching out, but things are genuinely running smoothly here. We have a great bookkeeper, billing goes out on time, and we've had clean audits. I'm not sure what problem you'd be solving.\"",
+    choices: [
+      { text: "I completely understand, Robert — and clean audits are something to be proud of. I won't try to manufacture a problem that isn't there. Can I ask just one question: do you know what your realization rate is right now, and how that compares to top-performing firms in your practice area? That's usually where we find the most interesting conversations — not in broken processes, but in revenue that's already being left on the table in healthy firms.", correct: true },
+      { text: "I hear you. But I'd love to just show you a quick demo anyway — sometimes people find features they didn't know they needed.", correct: false },
+      { text: "I'm glad things are running well! But your competitors are adopting this technology — you don't want to fall behind.", correct: false },
+      { text: "Understood. Let me send you some information and you can reach out if anything changes.", correct: false }
+    ],
+    feedback: {
+      correct: "Masterful. You respected his position, didn't push back defensively, then introduced a new frame — realization rate — that a healthy firm might still find compelling. This isn't manufactured pain; it's introducing a performance benchmark they may not have considered. The 'top-performing firms in your practice area' hook is aspirational, not threatening. This keeps the conversation alive.",
+      wrong: [
+        "Asking for a demo when a prospect has clearly said there's no problem is a classic sales move they'll see through immediately. You need to surface a reason to keep talking before you can earn a demo.",
+        "Fear-of-competitor language is manipulative and often backfires. It implies they're losing a race they didn't know they were in, which tends to make smart people defensive, not curious.",
+        "Giving up and sending materials ends the deal. You still have the call — use the time to introduce a performance angle they haven't considered. 'Things are fine' is rarely the full picture for a top-performing firm."
+      ]
+    }
+  }
+];
+
+let currentScenario = 0;
+let answered = false;
+
+function loadScenario(idx, btn) {
+  currentScenario = idx;
+  answered = false;
+  const s = scenarios[idx];
+  document.querySelectorAll('.scen-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  document.getElementById('scen-situation').innerHTML = `
+    <div class="sit-label">📋 Situation</div>
+    <div class="prospect-tag">
+      <span>👤 ${s.prospect}</span>
+    </div>
+    <div class="sit-text">${s.situation}</div>
+    <div class="scen-objection">
+      <div class="obj-label">Prospect Says:</div>
+      <p>${s.objection}</p>
+    </div>
+  `;
+
+  document.getElementById('scen-choices').innerHTML = `
+    <div class="rc-label">How do you respond? Choose the best answer:</div>
+    ${s.choices.map((c, i) => `
+      <div class="choice" onclick="selectChoice(${i})" id="choice-${i}">
+        <div class="choice-letter">${String.fromCharCode(65+i)}</div>
+        <div class="choice-text">${c.text}</div>
+      </div>
+    `).join('')}
+  `;
+
+  const fb = document.getElementById('scen-feedback');
+  fb.classList.remove('vis');
+  fb.innerHTML = '';
+
+  document.getElementById('next-btn').style.display = 'none';
+  document.getElementById('scen-progress').textContent = `Scenario ${idx+1} of ${scenarios.length}`;
+}
+
+function selectChoice(idx) {
+  if (answered) return;
+  answered = true;
+  const s = scenarios[currentScenario];
+  const isCorrect = s.choices[idx].correct;
+
+  document.querySelectorAll('.choice').forEach(function(el, i) {
+    if (s.choices[i].correct) el.classList.add('reveal-correct');
+    if (i === idx && !isCorrect) el.classList.add('selected-wrong');
+    if (i === idx && isCorrect) el.classList.add('selected-correct');
+  });
+
+  const fb = document.getElementById('scen-feedback');
+  // Map the chosen index to the right wrong-feedback slot
+  // wrong[] aligns by position among wrong choices; easier: just use idx directly with fallback
+  var wrongFeedbacks = s.feedback.wrong;
+  var wrongFeedbackIndex = 0;
+  var count = 0;
+  for (var i = 0; i < s.choices.length; i++) {
+    if (!s.choices[i].correct) {
+      if (i === idx) { wrongFeedbackIndex = count; break; }
+      count++;
+    }
+  }
+  const fbText = isCorrect ? s.feedback.correct : (wrongFeedbacks[wrongFeedbackIndex] || wrongFeedbacks[0]);
+
+  fb.innerHTML = `
+    <div class="fb-inner ${isCorrect ? 'correct' : 'wrong'}">
+      <div class="fb-header">
+        <div class="fb-icon">${isCorrect ? '✅' : '❌'}</div>
+        <div class="fb-title">${isCorrect ? 'Strong Response!' : 'Not the Best Approach'}</div>
+      </div>
+      <div class="fb-body">${fbText}</div>
+    </div>
+  `;
+  fb.classList.add('vis');
+
+  if (currentScenario < scenarios.length - 1) {
+    document.getElementById('next-btn').style.display = 'block';
+  }
+}
+
+function nextScenario() {
+  const next = currentScenario + 1;
+  if (next < scenarios.length) {
+    loadScenario(next, document.querySelectorAll('.scen-btn')[next]);
+  }
+}
+
+// Initialize first scenario
+loadScenario(0, null);
+
+// ===== TAB SWITCHING =====
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('vis'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('tab-' + tab).classList.add('vis');
+  if (btn) btn.classList.add('active');
+}
+</script>
+</body>
+</html>

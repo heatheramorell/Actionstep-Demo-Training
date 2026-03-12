@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Accounting Demo Assessment — Actionstep Sales Academy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&display=swap');
+  :root {
+    --green:#024638; --navy:#171C29; --teal:#255C4E; --leaf:#74AA50;
+    --yellow:#FED141; --orange:#FF6900; --steel:#285780;
+    --ltgreen:#E3F7E4; --gray:#F5F7F5; --border:#C8E0C8;
+    --text:#171C29; --mid:#4A5568; --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Red Hat Display',sans-serif;background:var(--navy);min-height:100vh;color:var(--text);}
+
+  header{background:var(--green);padding:0 40px;height:58px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--leaf);}
+  .logo{display:flex;align-items:center;gap:12px;}
+  .lm{width:34px;height:34px;background:var(--teal);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:white;}
+  .lt{font-size:17px;font-weight:700;color:white;}
+  .lt span{color:var(--leaf);}
+  .mt{background:rgba(255,255,255,0.12);color:#A8D5A8;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+
+  .shell{max-width:860px;margin:0 auto;padding:40px 20px 80px;}
+
+  /* ── START SCREEN ── */
+  .start{background:white;border-radius:18px;overflow:hidden;box-shadow:0 28px 72px rgba(0,0,0,0.4);}
+  .sh2{background:var(--green);padding:48px 48px 36px;position:relative;overflow:hidden;}
+  .sh2::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:rgba(255,255,255,0.04);border-radius:50%;}
+  .sh2::after{content:'';position:absolute;bottom:-40px;left:30%;width:300px;height:150px;background:rgba(116,170,80,0.06);border-radius:50%;}
+  .sh2 .ey{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--leaf);font-weight:700;margin-bottom:14px;}
+  .sh2 h1{font-size:40px;font-weight:900;color:white;line-height:1.12;margin-bottom:16px;}
+  .sh2 p{color:#A8D5A8;font-size:15px;line-height:1.7;max-width:520px;position:relative;z-index:1;}
+  .sm{padding:34px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-bottom:1px solid var(--border);}
+  .mi{text-align:center;}
+  .mi .mv{font-size:36px;font-weight:900;color:var(--green);display:block;margin-bottom:4px;}
+  .mi .ml{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mid);font-weight:600;}
+  .si{padding:26px 48px;border-bottom:1px solid var(--border);}
+  .si h3{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--leaf);font-weight:700;margin-bottom:12px;}
+  .si ul{list-style:none;}
+  .si li{padding:6px 0;font-size:14px;color:var(--mid);display:flex;align-items:center;gap:10px;}
+  .si li::before{content:'→';color:var(--leaf);font-weight:700;}
+  .sc2{padding:32px 48px;display:flex;justify-content:center;}
+  .btn-s{background:var(--green);color:white;border:none;padding:16px 48px;border-radius:10px;font-family:'Red Hat Display',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all 0.2s;box-shadow:0 8px 24px rgba(2,70,56,0.4);}
+  .btn-s:hover{background:var(--teal);transform:translateY(-2px);}
+
+  /* ── QUIZ SHELL ── */
+  .qscreen{display:none;}
+  .qtop{background:var(--green);border-radius:12px;padding:16px 26px;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:20px;border-bottom:3px solid var(--leaf);}
+  .qpl{color:#A8D5A8;font-size:13px;font-weight:600;white-space:nowrap;}
+  .qpw{flex:1;height:6px;background:rgba(255,255,255,0.15);border-radius:3px;overflow:hidden;}
+  .qpf{height:100%;background:linear-gradient(90deg,var(--yellow),var(--leaf));border-radius:3px;transition:width 0.4s ease;}
+  .qpr{color:var(--yellow);font-size:13px;font-weight:700;white-space:nowrap;}
+
+  /* ── QUESTION CARD ── */
+  .qcard{background:white;border-radius:14px;overflow:hidden;box-shadow:0 20px 56px rgba(0,0,0,0.3);animation:up 0.32s ease;}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  .scene-bar{padding:14px 28px;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--border);}
+  .scene-step{background:var(--green);color:var(--yellow);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;white-space:nowrap;}
+  .scene-label{font-size:12px;color:var(--mid);font-weight:600;}
+  .scene-label strong{color:var(--text);}
+
+  .screenshot-zone{margin:0;border-bottom:2px dashed #b8d4c8;background:#f0f8f4;padding:22px 28px;display:flex;gap:16px;align-items:flex-start;}
+  .sz-screen{flex:1;background:white;border:1.5px solid #c0d8cc;border-radius:8px;min-height:160px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.08);}
+  .sz-titlebar{background:#e8f4f0;border-bottom:1px solid #c0d8cc;padding:7px 12px;display:flex;align-items:center;gap:6px;}
+  .sz-dot{width:8px;height:8px;border-radius:50%;}
+  .sz-url{flex:1;background:white;border:1px solid #ccd;border-radius:4px;padding:3px 8px;font-size:10px;color:#aaa;margin:0 8px;}
+  .sz-content{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:20px;}
+  .sz-icon{font-size:32px;opacity:0.4;}
+  .sz-placeholder-text{font-size:12px;color:#7BA7BC;font-weight:700;text-align:center;}
+  .sz-placeholder-sub{font-size:11px;color:#aaa;text-align:center;max-width:240px;line-height:1.5;}
+  .sz-annotation{flex-shrink:0;width:200px;display:flex;flex-direction:column;gap:8px;}
+  .sz-ann-tag{background:var(--green);color:white;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:4px;text-align:center;}
+  .sz-ann-item{background:white;border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--mid);line-height:1.5;}
+  .sz-ann-item strong{color:var(--green);display:block;margin-bottom:2px;font-size:11px;}
+
+  .ctx-panel{padding:20px 28px;background:#FFFDF5;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:flex-start;}
+  .ctx-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
+  .ctx-text{font-size:14px;color:var(--text);line-height:1.7;}
+  .ctx-text .ctx-who{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--orange);margin-bottom:4px;}
+  .ctx-text .prospect-says{background:white;border-left:3px solid var(--orange);border-radius:0 6px 6px 0;padding:10px 14px;margin-top:8px;font-size:14px;color:var(--text);font-style:italic;line-height:1.65;}
+
+  .qh{padding:22px 28px 16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:16px;}
+  .qn{background:var(--green);color:white;font-size:18px;font-weight:900;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+  .qm .qcat{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--leaf);font-weight:700;margin-bottom:8px;}
+  .qm .qtxt{font-size:16px;line-height:1.65;color:var(--text);font-weight:600;}
+
+  .qopts{padding:18px 28px;display:flex;flex-direction:column;gap:9px;}
+  .opt2{padding:14px 18px;border-radius:9px;border:2px solid var(--border);background:white;font-family:'Red Hat Display',sans-serif;font-size:14px;color:var(--text);cursor:pointer;transition:all 0.18s;text-align:left;display:flex;align-items:flex-start;gap:14px;line-height:1.5;}
+  .ol{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--mid);flex-shrink:0;transition:all 0.18s;margin-top:1px;}
+  .opt2:hover:not(:disabled){border-color:var(--green);background:var(--ltgreen);}
+  .opt2:hover:not(:disabled) .ol{border-color:var(--green);color:var(--green);}
+  .opt2:disabled{cursor:default;}
+  .opt2.ca{border-color:var(--leaf);background:#EBF5E3;}
+  .opt2.ca .ol{background:var(--leaf);border-color:var(--leaf);color:white;}
+  .opt2.ca .ot{color:#1A5C1A;font-weight:600;}
+  .opt2.wa{border-color:var(--orange);background:#FFF0E6;}
+  .opt2.wa .ol{background:var(--orange);border-color:var(--orange);color:white;}
+  .opt2.wa .ot{color:#883300;}
+  .opt2.rr{border-color:var(--leaf);background:#EBF5E3;opacity:0.55;}
+  .opt2.rr .ol{background:var(--leaf);border-color:var(--leaf);color:white;}
+
+  .qfb{margin:0 28px;padding:16px 20px;border-radius:10px;font-size:13.5px;line-height:1.7;display:none;gap:12px;margin-bottom:4px;}
+  .qfb.show{display:flex;animation:up 0.28s ease;}
+  .qfb.ok2{background:#EBF5E3;border:1.5px solid var(--leaf);color:#1A5C1A;}
+  .qfb.ng2{background:#FFF0E6;border:1.5px solid var(--orange);color:#883300;}
+  .qfb .fi{font-size:20px;flex-shrink:0;}
+  .qfb .ftit{font-weight:700;margin-bottom:4px;}
+
+  .qfoot{padding:18px 28px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;background:var(--gray);}
+  .btn-n{background:var(--green);color:white;border:none;padding:12px 30px;border-radius:8px;font-family:'Red Hat Display',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:none;transition:all 0.18s;}
+  .btn-n:hover{background:var(--teal);}
+
+  /* ── RESULTS ── */
+  .rscreen{display:none;}
+  .rcard{background:white;border-radius:18px;overflow:hidden;box-shadow:0 28px 72px rgba(0,0,0,0.4);}
+  .rhero{padding:48px;text-align:center;}
+  .ring{width:160px;height:160px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:0 auto 24px;}
+  .ring .rp{font-size:52px;font-weight:900;line-height:1;}
+  .ring .rl{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+  .pbadge{display:inline-block;padding:8px 22px;border-radius:30px;font-size:15px;font-weight:700;margin-bottom:18px;}
+  .rhero p{color:var(--mid);font-size:15px;line-height:1.7;max-width:500px;margin:0 auto;}
+  .rbdown{padding:28px 48px;border-top:1px solid var(--border);}
+  .rbdown h3{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--leaf);font-weight:700;margin-bottom:18px;}
+  .ar{display:flex;flex-direction:column;gap:10px;}
+  .ri{padding:14px 18px;border-radius:10px;border:1.5px solid var(--border);display:flex;gap:14px;align-items:flex-start;}
+  .ri.ci{border-color:var(--leaf);background:#EBF5E3;}
+  .ri.wi{border-color:var(--orange);background:#FFF0E6;}
+  .ri .ric{font-size:18px;flex-shrink:0;margin-top:1px;}
+  .ri .rq{font-size:13px;color:var(--text);line-height:1.5;margin-bottom:3px;font-weight:600;}
+  .ri .ra{font-size:12px;color:var(--mid);line-height:1.5;}
+  .ri .ra strong{color:var(--text);}
+  .rcta{padding:24px 48px;display:flex;gap:14px;border-top:1px solid var(--border);background:var(--gray);justify-content:center;}
+  .btn-rt{background:white;color:var(--green);border:2px solid var(--green);padding:12px 30px;border-radius:8px;font-family:'Red Hat Display',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.18s;}
+  .btn-rt:hover{background:var(--green);color:white;}
+  .btn-ct{background:var(--yellow);color:var(--navy);border:none;padding:12px 30px;border-radius:8px;font-family:'Red Hat Display',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.18s;}
+  .btn-ct:hover{background:#D4B030;}
+
+  @media(max-width:640px){
+    .sh2{padding:32px 24px 24px;}
+    .sm{padding:24px;grid-template-columns:repeat(3,1fr);}
+    .si,.sc2{padding:20px 24px;}
+    .screenshot-zone{flex-direction:column;}
+    .sz-annotation{width:100%;}
+    .scene-bar,.ctx-panel,.qh,.qopts,.qfoot,.qfb{padding-left:18px;padding-right:18px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="lm">A</div><div class="lt">Actionstep <span>Sales Academy</span></div></div>
+  <div class="mt">Legal Accounting · Demo Assessment</div>
+</header>
+
+<div class="shell">
+
+  <!-- START SCREEN -->
+  <div class="start" id="start">
+    <div class="sh2">
+      <div class="ey">Actionstep Sales Academy · Legal Accounting</div>
+      <h1>Legal Accounting<br>Demo Simulation</h1>
+      <p>You're live in a Legal Accounting demo. Each scenario puts you inside a real screen with a real prospect moment — a managing partner questioning trust compliance, a bookkeeper skeptical of switching from QuickBooks, a firm administrator asking about billing automation. Choose what to do next: the right move, the right words, the right feature.</p>
+    </div>
+    <div class="sm">
+      <div class="mi"><span class="mv">15</span><span class="ml">Scenarios</span></div>
+      <div class="mi"><span class="mv">80%</span><span class="ml">Passing Score</span></div>
+      <div class="mi"><span class="mv">~15</span><span class="ml">Minutes</span></div>
+    </div>
+    <div class="si">
+      <h3>What's Tested</h3>
+      <ul>
+        <li>Opening the accounting demo — framing financial software for a law firm audience</li>
+        <li>Trust accounting — explaining compliance, three-way reconciliation, and IOLTA rules</li>
+        <li>Time & expense capture — connecting billable hour recovery to firm revenue</li>
+        <li>Billing workflow — showing matter-based invoicing, billing arrangements, and automation</li>
+        <li>Reporting — delivering financial insights that matter to firm leadership</li>
+        <li>Handling QuickBooks objections and competitor comparisons mid-demo</li>
+      </ul>
+    </div>
+    <div class="sc2"><button class="btn-s" onclick="startQuiz()">Start Simulation →</button></div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="qscreen" id="qscreen">
+    <div class="qtop">
+      <span class="qpl" id="qctr">Scenario 1 of 15</span>
+      <div class="qpw"><div class="qpf" id="qpf" style="width:0%"></div></div>
+      <span class="qpr" id="qst">Score: 0/0</span>
+    </div>
+    <div id="qmount"></div>
+  </div>
+
+  <div class="rscreen" id="rscreen"></div>
+
+</div>
+
+<script>
+const L=['A','B','C','D'];
+
+const QS = [
+
+  // ─── Q1: OPENING FRAME ───────────────────────────
+  {
+    scene: 'Demo Stop 1 — Opening Frame',
+    screen: {
+      icon: '💼',
+      title: 'Actionstep Legal Accounting — Dashboard',
+      sub: 'Top nav: Dashboard · Trust · Billing · Time · Reporting. Widgets: Trust Balance, WIP, AR Aging, Cash Position.',
+      annotations: [
+        { label: 'Dashboard Widgets', note: 'Trust Balance · WIP · AR Aging · Cash Position — all live data' },
+        { label: 'Navigation', note: 'Trust · Billing · Time · Reporting tabs across top' },
+        { label: 'Audience', note: 'Managing Partner + Firm Administrator' },
+        { label: '📸 Screenshot Needed', note: 'Full accounting dashboard with populated financial widgets' },
+      ]
+    },
+    ctx: "You've just opened the Legal Accounting demo in front of a managing partner and firm administrator at a 6-attorney estate planning firm. They're currently using QuickBooks + a separate trust ledger in a spreadsheet. The managing partner looks skeptical — they've seen accounting demos before.",
+    prospect: null,
+    cat: 'Demo Opening',
+    q: 'You\'re on the accounting dashboard. The managing partner looks skeptical. What\'s the best opening move?',
+    opts: [
+      'Immediately navigate to Trust Accounting to show the most legally critical feature first',
+      'Walk through every widget on the dashboard in sequence to establish breadth',
+      'Acknowledge their current setup, then ask one pain question before showing anything: "When does your bookkeeper do your trust reconciliation — and how long does it take?"',
+      'Pull up the feature comparison chart to differentiate from QuickBooks right away'
+    ],
+    ans: 2,
+    exp: 'Never open a demo by immediately clicking through features. The most powerful opener is a question that surfaces pain before the screen does. "How long does your trust reconciliation take?" — if the answer is "hours" or "we dread it," you\'ve created the exact problem your demo solves. Discovery in the demo earns the right to show the solution. Jumping to features or comparisons first skips the emotional hook.'
+  },
+
+  // ─── Q2: TRUST ACCOUNTING OVERVIEW ───────────────
+  {
+    scene: 'Demo Stop 2 — Trust Accounting',
+    screen: {
+      icon: '🏦',
+      title: 'Trust Accounting — Trust Ledger',
+      sub: 'Client trust accounts listed by matter · Individual balances · Running totals · Compliance status indicator',
+      annotations: [
+        { label: 'Client Ledger', note: 'Per-matter trust balance with full transaction history' },
+        { label: 'Compliance Indicator', note: 'Green/amber/red status tied to bar association rules' },
+        { label: 'Trust Total', note: 'Aggregate trust liability vs. bank balance — always visible' },
+        { label: '📸 Screenshot Needed', note: 'Trust ledger view with multiple client matters and compliance status visible' },
+      ]
+    },
+    ctx: "You're in the Trust Accounting section. The managing partner mentioned they've had a compliance scare in the past — a client's trust balance briefly went negative because of a manual spreadsheet error.",
+    prospect: 'How does this prevent what happened to us? Our spreadsheet got out of sync with the bank and we didn\'t catch it for two weeks.',
+    cat: 'Feature Explanation',
+    q: 'The prospect has directly described their trust compliance pain. What is the best response?',
+    opts: [
+      'Explain that Actionstep has an audit trail feature that logs all changes',
+      'Show the three-way trust reconciliation: "Actionstep reconciles your trust ledger, bank statement, and client trust records simultaneously — and flags the moment they fall out of sync. That two-week gap becomes a same-day alert."',
+      'Tell them that with Actionstep, trust errors are impossible because everything is automated',
+      'Navigate to the compliance settings and walk through all configuration options'
+    ],
+    ans: 1,
+    exp: 'When a prospect hands you the exact problem your product solves, connect it to the feature immediately and specifically. The three-way reconciliation is the answer: trust ledger + bank statement + client ledger must all match. The key phrase is "same-day alert" — that directly addresses their two-week blindspot. Never overclaim ("errors are impossible") — that will destroy credibility. Config walkthrough is too abstract when the emotional moment is now.'
+  },
+
+  // ─── Q3: THREE-WAY RECONCILIATION ────────────────
+  {
+    scene: 'Demo Stop 2 — Trust Accounting',
+    screen: {
+      icon: '⚖️',
+      title: 'Three-Way Trust Reconciliation',
+      sub: 'Three columns: Bank Statement Balance · Trust Ledger Balance · Client Funds Total. All three match: $142,880.00. Status: Reconciled ✓',
+      annotations: [
+        { label: 'Three Columns', note: 'Bank · Ledger · Client Funds — must all match to reconcile' },
+        { label: 'Reconciled Status', note: 'Green checkmark when all three agree' },
+        { label: 'Discrepancy Flag', note: 'If any column differs, the system flags immediately' },
+        { label: '📸 Screenshot Needed', note: 'Three-way reconciliation screen showing all three in balance with reconciled status' },
+      ]
+    },
+    ctx: "You're showing the three-way reconciliation screen. The firm administrator is taking notes. The managing partner is leaning forward.",
+    prospect: null,
+    cat: 'Feature Explanation',
+    q: 'You\'re showing the three-way reconciliation. What\'s the most effective thing to say as you walk through this screen?',
+    opts: [
+      'Explain all the technical fields and how the reconciliation algorithm works',
+      '"What you\'re looking at is the three-way: your bank statement, your trust ledger, and your client fund total — all have to agree. Right now they\'re in sync. The moment they\'re not, the system flags it. No more two-week gaps."',
+      'Tell them this is an advanced feature and will be set up during implementation',
+      'Ask the administrator if they\'ve done trust reconciliation before and explain the concept from scratch'
+    ],
+    ans: 1,
+    exp: 'The best demo narration connects the visual on screen directly to their stated problem. They told you about a two-week sync gap — so you end with "no more two-week gaps." The screen is doing the work; your words are the bridge between what they see and why it matters. Technical explanations belong in implementation, not demos. Asking if they\'ve done reconciliation before is condescending when the managing partner just described the process.'
+  },
+
+  // ─── Q4: TRUST TRANSACTIONS ──────────────────────
+  {
+    scene: 'Demo Stop 2 — Trust Accounting',
+    screen: {
+      icon: '💳',
+      title: 'Trust Transactions — Processing Screen',
+      sub: 'Transaction types: Receipt · Disbursement · Transfer. Matter selector · Client selector · Amount · Reference · Approval queue toggle.',
+      annotations: [
+        { label: 'Transaction Types', note: 'Receipt · Disbursement · Transfer — all from one screen' },
+        { label: 'Approval Queue', note: 'Pre-enter transactions for another staff member to approve' },
+        { label: 'Trust Templates', note: 'Pre-built compliant templates for common trust transactions' },
+        { label: '📸 Screenshot Needed', note: 'Trust transaction entry screen with all fields visible' },
+      ]
+    },
+    ctx: "You're showing how trust transactions are entered. The firm administrator mentions that their current process requires the paralegal to enter transactions in the spreadsheet and then the bookkeeper re-enters them in QuickBooks.",
+    prospect: 'Right now we enter things twice — once in the ledger and once in QuickBooks. Does this fix that?',
+    cat: 'Demo Navigation',
+    q: 'The administrator is asking directly whether Actionstep eliminates double-entry. What\'s the correct response?',
+    opts: [
+      'Yes — Actionstep integrates with QuickBooks so both systems stay in sync automatically',
+      'Yes — but only if they discontinue QuickBooks entirely, which they should budget 6 months for',
+      'Yes — trust transactions entered here post directly to the general ledger. One entry, one system. You\'re not maintaining two separate tools anymore.',
+      'Partially — some transactions still require a manual journal entry in the general ledger'
+    ],
+    ans: 2,
+    exp: 'This is a clean softball: one system vs. two systems. The answer is yes, but say it with the specific mechanism — "one entry posts to both the trust ledger and the general ledger." Never say Actionstep integrates with QuickBooks as though they can keep both running — Legal Accounting is a replacement, not an add-on. Don\'t introduce implementation complexity (6-month timeline) into a moment that should build confidence.'
+  },
+
+  // ─── Q5: TIME TRACKING — TIMER ───────────────────
+  {
+    scene: 'Demo Stop 3 — Time & Expense Tracking',
+    screen: {
+      icon: '⏱️',
+      title: 'Time Tracking — Active Timer',
+      sub: 'Timer running: 0:23:14. Matter: Johnson Estate Plan. Description: Client call re: beneficiary designations. Rate: $350/hr. Billable: Yes. AI-suggested description visible.',
+      annotations: [
+        { label: 'Active Timer', note: 'Start/stop from any screen in the application' },
+        { label: 'Multiple Timers', note: 'Run several timers simultaneously across different matters' },
+        { label: 'AI Description', note: 'System suggests description text based on activity context' },
+        { label: '📸 Screenshot Needed', note: 'Timer running against a matter with AI description suggestion visible' },
+      ]
+    },
+    ctx: "You're demonstrating time tracking. The managing partner mentions that their attorneys are terrible about recording time — they do it from memory at the end of the week and the firm suspects they\'re under-billing by 15-20%.",
+    prospect: 'Our attorneys won\'t change their habits. They\'ve resisted every time tracking tool we\'ve tried.',
+    cat: 'Objection Handling',
+    q: 'The managing partner says attorneys won\'t change their time tracking habits. What\'s the best in-demo response?',
+    opts: [
+      'Agree that habit change is difficult and suggest an implementation consultant can handle training',
+      'Show the AI time suggestions feature: "The system tracks their activity and suggests time entries automatically — they don\'t have to remember what they worked on. It reduces resistance because the work is done for them."',
+      'Explain that Actionstep has a mobile app so attorneys can track time from anywhere',
+      'Note that most firms see improvement within 90 days once adoption is mandated by firm leadership'
+    ],
+    ans: 1,
+    exp: 'The objection is about habit change — the answer is that the system reduces the habit burden. AI time suggestions are the direct counterargument: if the system watches your activity and pre-populates time entries, the attorney doesn\'t have to "change their habit" — the system does the heavy lifting. Show the AI suggestion live. The mobile app is a feature, not an answer to the objection. Mandated adoption sounds threatening and is never the right message to give the person who decides to buy.'
+  },
+
+  // ─── Q6: TIME SUGGESTIONS ────────────────────────
+  {
+    scene: 'Demo Stop 3 — Time & Expense Tracking',
+    screen: {
+      icon: '🤖',
+      title: 'AI Time Suggestions — Timesheet View',
+      sub: 'Suggested entries: Calendar event "Johnson call" → 0:22 | Document opened "Johnson_Will_v3.docx" → 0:44 | Email sent to "johnson@email.com" → 0:08. Accept / Edit / Dismiss buttons.',
+      annotations: [
+        { label: 'Suggested Entries', note: 'Generated from calendar, documents, and email activity' },
+        { label: 'Accept/Edit/Dismiss', note: 'Attorney reviews and approves — not auto-billed' },
+        { label: 'Accuracy', note: 'Pulls context from the activity to pre-fill description' },
+        { label: '📸 Screenshot Needed', note: 'AI suggestions panel with 3-4 suggested entries and accept/edit/dismiss options' },
+      ]
+    },
+    ctx: "You're showing AI time suggestions. The managing partner is engaged — the feature is clearly resonating.",
+    prospect: 'Wait — does it automatically bill the client for all of this?',
+    cat: 'Feature Explanation',
+    q: 'The prospect is worried AI suggestions auto-bill clients without attorney review. What do you say?',
+    opts: [
+      'Yes — once set up, the billing happens automatically which is the whole point',
+      'No — the attorney reviews every suggestion and accepts, edits, or dismisses each one. Nothing bills without their approval.',
+      'It depends on how the billing rules are configured during implementation',
+      'The system flags suggested entries and routes them to the administrator for billing approval'
+    ],
+    ans: 1,
+    exp: 'This is a compliance and trust question — attorneys are ethically responsible for their time entries. The answer must be clear: attorney review is required, nothing auto-bills. "Accept, edit, or dismiss" is the correct description of the workflow. Saying it "depends on configuration" introduces doubt about something that should be reassuring. Routing to the administrator misrepresents the workflow. Get this wrong and you\'ve introduced a compliance concern that may kill the deal.'
+  },
+
+  // ─── Q7: BILLING — MATTER-BASED INVOICING ────────
+  {
+    scene: 'Demo Stop 4 — Billing',
+    screen: {
+      icon: '🧾',
+      title: 'Invoice Generation — Matter-Based Billing',
+      sub: 'Invoice #2041 · Client: Johnson Estate · Matter: Estate Planning · WIP pulled: $4,200 · Disbursements: $180 · Total: $4,380. Fee arrangement: Hourly. Status: Pre-Bill Draft.',
+      annotations: [
+        { label: 'Matter Link', note: 'Invoice auto-populates from WIP and disbursements on the matter' },
+        { label: 'Pre-Bill Draft', note: 'Review and approve before sending — attorney can edit line items' },
+        { label: 'Fee Arrangements', note: 'Hourly · Fixed Fee · Retainer · Recurring — set per matter' },
+        { label: '📸 Screenshot Needed', note: 'Pre-bill draft with WIP line items, disbursements, and approval button visible' },
+      ]
+    },
+    ctx: "You're showing invoice generation. The invoice has automatically pulled all WIP and disbursements from the matter. The firm administrator is watching closely — billing is her primary pain point.",
+    prospect: 'Right now I spend two days at the end of every month manually compiling bills. Can I really just click a button?',
+    cat: 'Feature Explanation',
+    q: 'The administrator is asking if billing is really that simple. What\'s the most accurate and effective response?',
+    opts: [
+      'Yes — one click and all invoices go out automatically at the end of the month',
+      'Almost — you set up the billing arrangements per matter once, and then each month the system pre-generates draft bills from your WIP. You review, approve, and send. Two days becomes two hours.',
+      'It depends on how complex your fee arrangements are — fixed fee firms have an easier experience',
+      'The billing automation requires the Time and Expense module to be active, which is an add-on'
+    ],
+    ans: 1,
+    exp: '"One click and done" is an overclaim — the pre-bill review is a real and important step. But "two days becomes two hours" is the honest and compelling version of the same message. It\'s specific, credible, and ties directly to her stated pain. Never introduce add-on cost mid-demo unless directly asked — it creates friction at the worst moment. The fee arrangement caveat (C) is partially true but not the primary answer and sounds like a hedge.'
+  },
+
+  // ─── Q8: BILLING ARRANGEMENTS ────────────────────
+  {
+    scene: 'Demo Stop 4 — Billing',
+    screen: {
+      icon: '📋',
+      title: 'Billing Arrangements — Matter Settings',
+      sub: 'Fee type options: Hourly · Fixed Fee · Retainer · Recurring. Trust/Retainer deduction toggle: Auto · Manual. Billing schedule: Monthly · Upon completion · Custom.',
+      annotations: [
+        { label: 'Fee Types', note: 'Set per matter — hourly, fixed fee, retainer, or recurring' },
+        { label: 'Auto Deduction', note: 'Retainer/trust funds auto-deduct as invoices are produced' },
+        { label: 'Recurring Billing', note: 'Automated recurring invoices for ongoing client retainers' },
+        { label: '📸 Screenshot Needed', note: 'Billing arrangement settings panel with all fee type options visible' },
+      ]
+    },
+    ctx: "You're showing billing arrangement options. The firm does a mix of hourly work and fixed-fee estate plans.",
+    prospect: 'We do some fixed-fee matters and some hourly. Do we have to pick one or the other?',
+    cat: 'Feature Explanation',
+    q: 'The prospect asks if they\'re locked into one billing model. What\'s the correct answer?',
+    opts: [
+      'You have to choose a primary billing model for the firm — mixing creates reporting complications',
+      'Fixed fee and hourly can be configured on a per-matter basis, so each matter is set up for how that client is actually being billed',
+      'Mixing billing types is supported but requires a custom implementation',
+      'Most firms standardize on one billing type for simplicity — we can discuss what makes sense for your mix'
+    ],
+    ans: 1,
+    exp: 'This is a capability question with a clean answer: per-matter billing configuration. Each matter has its own fee arrangement — the firm doesn\'t have to choose one model. This is a competitive advantage over firms who\'ve experienced rigid billing software. Never suggest they should standardize on one model (D) — that\'s presumptuous and potentially wrong for their business. There\'s no complexity caveat (C) needed here; the feature works out of the box.'
+  },
+
+  // ─── Q9: TRUST-TO-BILLING ────────────────────────
+  {
+    scene: 'Demo Stop 4 — Billing',
+    screen: {
+      icon: '🔄',
+      title: 'Pay Bill from Trust / Retainer',
+      sub: 'Invoice #2041 · Total: $4,380 · Trust balance for matter: $6,500 · Apply trust funds: $4,380 · Remaining trust balance: $2,120. One-click application.',
+      annotations: [
+        { label: 'Trust Application', note: 'Apply trust/retainer funds directly against an invoice in one action' },
+        { label: 'Balance Display', note: 'Current trust balance and remaining balance shown in real time' },
+        { label: 'Auto Deduction Option', note: 'Can be set to auto-deduct as invoices are produced' },
+        { label: '📸 Screenshot Needed', note: 'Invoice with trust application panel showing balance before and after' },
+      ]
+    },
+    ctx: "You're showing how trust funds apply to invoices. The managing partner is watching — he's interested in whether the accounting entries happen automatically.",
+    prospect: 'So when we apply trust funds to a bill, does that automatically hit the right accounts?',
+    cat: 'Feature Explanation',
+    q: 'The prospect is asking whether trust-to-billing entries post automatically. What do you say?',
+    opts: [
+      'Yes — when you apply trust funds to an invoice, Actionstep posts the trust disbursement, reduces the client ledger, and records the income simultaneously. One action, three postings.',
+      'Yes — but the general ledger entries need to be reviewed by your bookkeeper before they finalize',
+      'The accounting entries are generated automatically but your accountant will need to reconcile monthly',
+      'It depends on how the chart of accounts is configured — typically handled during implementation'
+    ],
+    ans: 0,
+    exp: 'This is the payoff of an integrated accounting system — one action creates all necessary entries. Trust disbursement + client ledger reduction + income posting all happen simultaneously. This is a powerful differentiator vs. firms running separate tools (QuickBooks + spreadsheet) where each entry is manual. Say it clearly: "one action, three postings." Don\'t introduce bookkeeper review steps that make it sound less automated than it is.'
+  },
+
+  // ─── Q10: REPORTING — WIP AND AR ─────────────────
+  {
+    scene: 'Demo Stop 5 — Financial Reporting',
+    screen: {
+      icon: '📊',
+      title: 'Financial Reports — WIP & AR Aging',
+      sub: 'WIP by Attorney: Smith $28,400 · Jones $14,200 · Total WIP: $42,600. AR Aging: Current $18,200 · 30-day $6,400 · 60-day $2,100 · 90+ $800.',
+      annotations: [
+        { label: 'WIP by Attorney', note: 'Unbilled work in progress — broken down per timekeeper' },
+        { label: 'AR Aging', note: 'Receivables by age — drives collections decisions' },
+        { label: 'Real-Time', note: 'Reports pull live data — no export/import lag' },
+        { label: '📸 Screenshot Needed', note: 'WIP and AR aging report side-by-side with realistic figures' },
+      ]
+    },
+    ctx: "You're showing financial reports. The managing partner has mentioned that he never really knows how much unbilled work is sitting in the firm at any given time.",
+    prospect: 'I usually find out how much WIP we have when I ask the bookkeeper — and by then it\'s two weeks old.',
+    cat: 'Feature Explanation',
+    q: 'The managing partner describes getting stale WIP data. What\'s the ideal demo response?',
+    opts: [
+      'Explain how to export the WIP report to Excel for further analysis',
+      '"This report pulls live — right now, as we\'re looking at it, that\'s your actual WIP. Smith has $28,400 unbilled. You don\'t ask the bookkeeper — you open a tab."',
+      'Show how to schedule a weekly WIP email report to the managing partner',
+      'Explain that WIP reporting accuracy depends on attorneys recording their time consistently'
+    ],
+    ans: 1,
+    exp: 'The pain is stale data and information gatekeeping. The solution is real-time access. "You don\'t ask the bookkeeper — you open a tab." That\'s the line. It\'s direct, it\'s memorable, and it captures exactly what changes for him. Make it personal: reference Smith\'s actual WIP number on screen. Showing the scheduled email (C) is useful but secondary — it sounds like you\'re still giving him a workaround, not real-time access. The attorney dependency caveat (D) introduces doubt at the wrong moment.'
+  },
+
+  // ─── Q11: HEADS UP RULES / AUTOMATED REPORTS ─────
+  {
+    scene: 'Demo Stop 5 — Financial Reporting',
+    screen: {
+      icon: '📧',
+      title: 'Heads Up Rules — Automated Report Delivery',
+      sub: 'Rule: AR Aging Report · Frequency: Every Monday 8:00am · Recipients: Managing Partner · Format: In-email summary + CSV attachment.',
+      annotations: [
+        { label: 'Report Source', note: 'Any report or list in the system can become a Heads Up Rule' },
+        { label: 'Delivery Schedule', note: 'Daily · Weekly · Monthly — any day and time' },
+        { label: 'Recipients', note: 'Any system user — or multiple users' },
+        { label: '📸 Screenshot Needed', note: 'Heads Up Rule configuration showing AR report, weekly schedule, and recipient' },
+      ]
+    },
+    ctx: "You're showing how reports can be automated via Heads Up Rules. The managing partner mentioned earlier that he wants financial visibility without having to log in.",
+    prospect: null,
+    cat: 'Demo Navigation',
+    q: 'You\'re about to show Heads Up Rules for financial reports. How do you introduce this feature?',
+    opts: [
+      'Show the configuration panel and explain all the available frequency and recipient options',
+      '"You mentioned wanting financial visibility without logging in. This is how: take the AR Aging report we just looked at, turn it into a Heads Up Rule, and it\'s in your inbox every Monday at 8am — before you start your week."',
+      'Explain that Heads Up Rules are an advanced feature typically configured by the firm administrator',
+      'Ask if they\'d like reports sent daily or weekly before showing the feature'
+    ],
+    ans: 1,
+    exp: 'Use their own words to introduce every feature they\'ve handed you a reason for. He said "financial visibility without logging in" — you heard it, and now you\'re delivering it. The intro should be one sentence: connect it to what he said, then show it. Configuration options are secondary. Calling it "advanced" (C) diminishes the moment. Asking about frequency before showing the feature (D) is getting ahead of yourself.'
+  },
+
+  // ─── Q12: QUICKBOOKS OBJECTION ───────────────────
+  {
+    scene: 'Demo Stop — Objection Handling',
+    screen: {
+      icon: '⚠️',
+      title: 'Mid-Demo Objection',
+      sub: 'No specific screen — conversational moment',
+      annotations: [
+        { label: 'Current Stack', note: 'QuickBooks + separate trust spreadsheet' },
+        { label: 'Concern', note: 'Familiarity with QuickBooks · Fear of learning curve' },
+        { label: 'Decision Makers', note: 'Managing Partner (buyer) + Bookkeeper (user)' },
+        { label: '📸 No Screenshot', note: 'This is a conversation moment — no specific screen needed' },
+      ]
+    },
+    ctx: "You're mid-demo. The firm's bookkeeper, who joined the call late, says she's very comfortable with QuickBooks and is worried about having to learn a new system.",
+    prospect: 'I\'ve been using QuickBooks for 11 years. I know exactly where everything is. Why would I switch?',
+    cat: 'Objection Handling',
+    q: 'The bookkeeper is resisting on familiarity. What\'s the best response?',
+    opts: [
+      'Explain that Actionstep is similar enough to QuickBooks that the learning curve is minimal',
+      'Validate her expertise, then reframe: "Eleven years of accounting knowledge doesn\'t go away — the question is whether the tool you\'re using is designed for law firms. QuickBooks doesn\'t understand trust accounting or matter-based billing. You\'ve been solving a legal accounting problem with a general business tool."',
+      'Offer to set up a separate training session specifically for the bookkeeper after the demo',
+      'Note that most bookkeepers adjust within 30-60 days and support resources are available'
+    ],
+    ans: 1,
+    exp: 'Never minimize her expertise — 11 years of experience is real and valuable. The reframe is: her expertise stays, but the tool changes. The core argument is purpose-built vs. generic: QuickBooks is great at general business accounting, but it doesn\'t know what a trust ledger or a matter is. She\'s been doing legal accounting work in a non-legal tool — that\'s the problem. Saying it\'s "similar enough" (A) is both inaccurate and patronizing. Training session offers (C) defer the conversation instead of addressing it.'
+  },
+
+  // ─── Q13: COMPLIANCE / IOLTA ─────────────────────
+  {
+    scene: 'Demo Stop 2 — Trust Accounting',
+    screen: {
+      icon: '⚖️',
+      title: 'Jurisdictional Compliance Settings',
+      sub: 'State: California · Bar Compliance: Active · IOLTA Rules: Enabled · Trust Account Rules: Auto-applied · Audit Trail: On.',
+      annotations: [
+        { label: 'State Settings', note: 'Built-in rules for trust accounting per jurisdiction' },
+        { label: 'IOLTA Compliance', note: 'Manages interest-bearing trust accounts per state bar rules' },
+        { label: 'Auto-Applied Rules', note: 'Compliance rules apply automatically — no manual configuration' },
+        { label: '📸 Screenshot Needed', note: 'Compliance settings screen showing state selection and active compliance rules' },
+      ]
+    },
+    ctx: "You're showing compliance settings. The managing partner mentions their state bar did a trust account audit last year and it was stressful.",
+    prospect: 'Our state bar audit last year took forever because we had to reconstruct everything manually. Is there anything here that would help with that?',
+    cat: 'Feature Explanation',
+    q: 'The prospect describes a painful audit reconstruction process. What feature do you lead with?',
+    opts: [
+      'Explain the compliance settings and how they auto-apply state bar rules',
+      'Tell them Actionstep has never had a client fail a bar audit',
+      '"Every transaction has a timestamped audit trail — who entered it, when, and what was changed. When the auditor asks for documentation, you pull a report. No reconstruction."',
+      'Note that built-in IOLTA compliance means they won\'t have trust accounting violations going forward'
+    ],
+    ans: 2,
+    exp: 'The specific pain is reconstruction — having to manually rebuild records for an auditor. The direct answer is the audit trail: timestamped, immutable, reportable. "You pull a report. No reconstruction." is the line. Lead with that. The IOLTA and compliance settings (A, D) are real features but they address prevention, not the specific reconstruction pain he described. Never make unverifiable claims about audit outcomes (B) — those create liability and destroy trust.'
+  },
+
+  // ─── Q14: COLLECTIONS / AR MANAGEMENT ────────────
+  {
+    scene: 'Demo Stop 5 — Financial Reporting',
+    screen: {
+      icon: '📬',
+      title: 'Collections Management — AR & Automated Reminders',
+      sub: 'Client: Thompson LLC · Invoice #2031 · Amount: $3,200 · 45 days past due. Reminder sent: 30-day auto. Next reminder: 60-day auto scheduled. Debtor report: Updated live.',
+      annotations: [
+        { label: 'Automated Reminders', note: 'Set rules: 30/60/90-day reminders send automatically' },
+        { label: 'Real-Time Debtor Report', note: 'See all outstanding balances by age — live data' },
+        { label: 'Client Statements', note: 'One-click statement generation per client' },
+        { label: '📸 Screenshot Needed', note: 'AR aging with an overdue invoice and reminder history/schedule visible' },
+      ]
+    },
+    ctx: "You're showing collections management. The firm administrator says she spends time every month manually emailing clients about overdue invoices.",
+    prospect: 'I send all the reminder emails manually. It takes me half a day every month.',
+    cat: 'Feature Explanation',
+    q: 'The administrator is describing manual collection reminders as a monthly half-day time drain. What do you show?',
+    opts: [
+      'Show the client statement feature and explain they can bulk-generate statements monthly',
+      'Show the automated reminder rules: "Set your 30, 60, and 90-day rules once. When an invoice ages past each threshold, the reminder goes out automatically — no manual follow-up, every month, forever."',
+      'Explain that collections management is configurable and usually handled during implementation',
+      'Note that better billing (from earlier in the demo) will reduce overdue invoices, which reduces the reminder problem'
+    ],
+    ans: 1,
+    exp: 'She said the pain is manual monthly reminders — the answer is automated reminder rules, set once and running forever. The phrase "every month, forever" drives the ROI home: this is not a one-time fix, it\'s a permanent half-day recaptured monthly. Client statements (A) are related but don\'t address automation. Deferring to implementation (C) is always wrong mid-demo when the feature is right in front of you. Option D deflects instead of solving.'
+  },
+
+  // ─── Q15: DEMO CLOSE ─────────────────────────────
+  {
+    scene: 'Demo Close',
+    screen: {
+      icon: '🏁',
+      title: 'End of Demo',
+      sub: 'Trust accounting · Three-way reconciliation · AI time capture · Matter-based billing · Financial reporting shown.',
+      annotations: [
+        { label: 'Demo Complete', note: 'All core Legal Accounting sections shown' },
+        { label: 'Signals', note: 'Managing partner took notes · Administrator asked engaged questions · Bookkeeper warmed up mid-demo' },
+        { label: '📸 No Screenshot', note: 'Return to dashboard or close modules. This is the conversation moment.' },
+      ]
+    },
+    ctx: "The Legal Accounting demo went well. The managing partner took notes during the reporting section. The administrator said 'this would save me so much time' twice. Even the bookkeeper who initially resisted has softened. You have 3 minutes left.",
+    prospect: 'Honestly, this is a lot more complete than I expected. We\'ve been on QuickBooks for years but this makes sense for us.',
+    cat: 'Demo Close',
+    q: 'The managing partner has given a clear positive signal. What do you do?',
+    opts: [
+      'Thank him for the time and follow up with a pricing email within 24 hours',
+      'Ask what specific features resonated most and continue the conversation',
+      'Acknowledge the signal and make a specific next-step ask: "I\'m glad it landed that way. I\'d like to schedule a deeper session where we map this to your actual chart of accounts and practice areas — maybe 45 minutes with you and [administrator\'s name]. Do you have time Thursday or early next week?"',
+      'Offer to extend the demo time and show the client portal and mobile features as a bonus'
+    ],
+    ans: 2,
+    exp: 'Positive signal = ask for the next step, immediately and specifically. The formula: acknowledge → transition → specific ask → two time options. Personalizing the next step — "map this to your actual chart of accounts" — shows seriousness and moves toward configuration, not just another demo. Naming the administrator in the ask signals you know who needs to be in the room. Email follow-up (A) lets momentum die. "What resonated" (B) is rapport, not progress. Extending the demo (D) is the wrong instinct — end on a high and book the next meeting.'
+  },
+
+];
+
+/* ═══════════════════════════════════════════════════
+   ENGINE
+═════════════════════════════════════════════════════ */
+let cq = 0, answers = [], qAns = false;
+
+function startQuiz() {
+  document.getElementById('start').style.display = 'none';
+  document.getElementById('qscreen').style.display = 'block';
+  renderQ();
+}
+
+function renderQ() {
+  if (cq >= QS.length) { showRes(); return; }
+  qAns = false;
+  const q = QS[cq];
+  const pct = Math.round((cq / QS.length) * 100);
+  const score = answers.filter(a => a.c).length;
+  document.getElementById('qctr').textContent = `Scenario ${cq + 1} of ${QS.length}`;
+  document.getElementById('qpf').style.width = pct + '%';
+  document.getElementById('qst').textContent = `Score: ${score}/${cq}`;
+
+  const annRows = q.screen.annotations.map(a => {
+    const isPhoto = a.label.includes('📸');
+    return `<div class="sz-ann-item" ${isPhoto ? 'style="background:#E3F5F7;border-color:#7BA7BC;"' : ''}>
+      <strong style="${isPhoto ? 'color:#285780;' : ''}">${a.label}</strong>${a.note}
+    </div>`;
+  }).join('');
+
+  const prospectHTML = q.prospect ? `
+    <div class="ctx-panel">
+      <div class="ctx-icon">💬</div>
+      <div class="ctx-text">
+        <div class="ctx-who">Prospect says</div>
+        <div class="prospect-says">"${q.prospect}"</div>
+      </div>
+    </div>` : '';
+
+  const opts = q.opts.map((o, i) =>
+    `<button class="opt2" onclick="selOpt(${i})" id="o${i}">
+      <span class="ol">${L[i]}</span>
+      <span class="ot">${o}</span>
+    </button>`
+  ).join('');
+
+  document.getElementById('qmount').innerHTML = `
+    <div class="qcard">
+
+      <div class="scene-bar">
+        <span class="scene-step">${q.scene}</span>
+        <span class="scene-label"><strong>${q.cat}</strong></span>
+      </div>
+
+      <div class="screenshot-zone">
+        <div class="sz-screen">
+          <div class="sz-titlebar">
+            <div class="sz-dot" style="background:#ff6058"></div>
+            <div class="sz-dot" style="background:#ffbe2e"></div>
+            <div class="sz-dot" style="background:#2aca44"></div>
+            <div class="sz-url">app.actionstep.com/accounting</div>
+          </div>
+          <div class="sz-content">
+            <div class="sz-icon">${q.screen.icon}</div>
+            <div class="sz-placeholder-text">${q.screen.title}</div>
+            <div class="sz-placeholder-sub">${q.screen.sub}</div>
+          </div>
+        </div>
+        <div class="sz-annotation">
+          <div class="sz-ann-tag">What's on Screen</div>
+          ${annRows}
+        </div>
+      </div>
+
+      <div class="ctx-panel">
+        <div class="ctx-icon">📋</div>
+        <div class="ctx-text">
+          <div class="ctx-who">Situation</div>
+          ${q.ctx}
+        </div>
+      </div>
+
+      ${prospectHTML}
+
+      <div class="qh">
+        <div class="qn">${cq + 1}</div>
+        <div class="qm">
+          <div class="qcat">${q.cat}</div>
+          <div class="qtxt">${q.q}</div>
+        </div>
+      </div>
+
+      <div class="qopts">${opts}</div>
+      <div class="qfb" id="qfb"><span class="fi" id="fic"></span><div><div class="ftit" id="ftt"></div><div id="fbd"></div></div></div>
+      <div class="qfoot">
+        <button class="btn-n" id="bnn" onclick="nextQ()">
+          ${cq < QS.length - 1 ? 'Next Scenario →' : 'See Results'}
+        </button>
+      </div>
+    </div>`;
+}
+
+function selOpt(i) {
+  if (qAns) return;
+  qAns = true;
+  const q = QS[cq];
+  const ok = i === q.ans;
+  answers.push({ q: cq, ch: i, c: ok });
+  document.querySelectorAll('.opt2').forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.ans && ok) b.classList.add('ca');
+    else if (j === q.ans && !ok) b.classList.add('rr');
+    else if (j === i && !ok) b.classList.add('wa');
+  });
+  const fb = document.getElementById('qfb');
+  fb.className = 'qfb show ' + (ok ? 'ok2' : 'ng2');
+  document.getElementById('fic').textContent = ok ? '✓' : '✗';
+  document.getElementById('ftt').textContent = ok ? 'Correct — good instinct.' : 'Not the best move — here\'s why:';
+  document.getElementById('fbd').textContent = q.exp;
+  document.getElementById('bnn').style.display = 'block';
+}
+
+function nextQ() { cq++; renderQ(); }
+
+function showRes() {
+  document.getElementById('qscreen').style.display = 'none';
+  const rs = document.getElementById('rscreen');
+  rs.style.display = 'block';
+  const score = answers.filter(a => a.c).length;
+  const pct = Math.round((score / QS.length) * 100);
+  const pass = pct >= 80;
+  const rc = pass ? '#024638' : '#B03020';
+  const rb = pass ? '#EBF5E3' : '#FFF0E6';
+
+  const rev = answers.map(a => {
+    const q = QS[a.q];
+    return `<div class="ri ${a.c ? 'ci' : 'wi'}">
+      <span class="ric">${a.c ? '✓' : '✗'}</span>
+      <div>
+        <div class="rq">[${q.scene}] ${q.q}</div>
+        <div class="ra">${a.c
+          ? `<strong>Correct:</strong> ${q.opts[q.ans]}`
+          : `<strong>Your answer:</strong> ${q.opts[a.ch]} &nbsp;·&nbsp; <strong>Correct:</strong> ${q.opts[q.ans]}`
+        }</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  rs.innerHTML = `
+    <div class="rcard">
+      <div class="rhero">
+        <div class="ring" style="background:${rb};border:5px solid ${rc}">
+          <span class="rp" style="color:${rc}">${pct}%</span>
+          <span class="rl" style="color:${rc}">${score}/${QS.length}</span>
+        </div>
+        <div class="pbadge" style="background:${rb};color:${rc}">
+          ${pass ? '✓ PASSED — Legal Accounting Demo Certified' : '✗ Not Passed — Review & Retry'}
+        </div>
+        <p>${pass
+          ? "You demonstrated strong Legal Accounting demo judgment — you know when to connect features to pain, how to handle the QuickBooks objection, and how to close on a positive signal. Bring these results to your manager and schedule your live demo certification."
+          : "You need 80% or higher to pass. Review the scenarios you missed and focus on the explanation for each one — especially trust accounting, objection handling, and the demo close. Then retry."
+        }</p>
+      </div>
+      <div class="rbdown">
+        <h3>Scenario Review</h3>
+        <div class="ar">${rev}</div>
+      </div>
+      <div class="rcta">
+        <button class="btn-rt" onclick="retry()">Retake Assessment</button>
+        ${pass ? '<button class="btn-ct">Submit for Certification ✓</button>' : ''}
+      </div>
+    </div>`;
+}
+
+function retry() {
+  cq = 0; answers = []; qAns = false;
+  document.getElementById('rscreen').style.display = 'none';
+  document.getElementById('qscreen').style.display = 'block';
+  renderQ();
+}
+</script>
+</body>
+</html>

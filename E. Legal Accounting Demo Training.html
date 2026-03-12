@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actionstep Legal Accounting — Demo Training Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;900&family=Red+Hat+Text:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #024638;
+    --dark: #171C29;
+    --leaf: #74AA50;
+    --yellow: #FED141;
+    --orange: #FF6900;
+    --steel: #285780;
+    --lightblue: #7BA7BC;
+    --teal: #255C4E;
+    --light-green: #E3F7E4;
+    --light-blue: #E3F5F7;
+    --white: #ffffff;
+    --gray-100: #f7f8fa;
+    --gray-200: #e9ecef;
+    --gray-500: #6c757d;
+    --gray-700: #343a40;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Red Hat Text', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(135deg, var(--green) 0%, var(--teal) 50%, var(--steel) 100%);
+    padding: 40px 60px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(116,170,80,0.15);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 400px; height: 200px;
+    border-radius: 50%;
+    background: rgba(254,209,65,0.07);
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 20px;
+  }
+  .header-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--leaf);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+  .header h1 {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.1;
+    position: relative;
+    z-index: 1;
+  }
+  .header h1 span { color: var(--yellow); }
+  .header-sub {
+    margin-top: 12px;
+    font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    max-width: 640px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-meta {
+    margin-top: 24px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .meta-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .meta-pill .icon { font-size: 16px; }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+  }
+
+  /* ─── SECTION HEADINGS ─── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    margin-top: 48px;
+  }
+  .section-label .num {
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-label h2 {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .section-label .tag {
+    margin-left: auto;
+    background: rgba(116,170,80,0.15);
+    border: 1px solid rgba(116,170,80,0.3);
+    color: var(--leaf);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(116,170,80,0.3); }
+  .card-title {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--leaf);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+  }
+  .card ul { padding-left: 18px; }
+  .card ul li { margin-bottom: 6px; }
+
+  /* ─── DEMO SCRIPT ─── */
+  .demo-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .demo-step {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0;
+  }
+  .demo-step-time {
+    padding: 28px 20px 28px 0;
+    border-right: 2px solid rgba(116,170,80,0.3);
+    position: relative;
+  }
+  .demo-step-time::after {
+    content: '';
+    position: absolute;
+    right: -7px;
+    top: 36px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--leaf);
+    border: 2px solid var(--dark);
+  }
+  .time-badge {
+    background: var(--green);
+    border: 1px solid rgba(116,170,80,0.4);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--yellow);
+    text-align: center;
+    display: block;
+  }
+  .time-duration {
+    font-size: 11px;
+    color: var(--gray-500);
+    text-align: center;
+    margin-top: 4px;
+    display: block;
+  }
+  .demo-step-content {
+    padding: 24px 0 24px 28px;
+  }
+  .demo-step-content h3 {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .demo-step-content .topic-tag {
+    display: inline-block;
+    background: rgba(255,105,0,0.15);
+    color: var(--orange);
+    border: 1px solid rgba(255,105,0,0.3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .demo-step-content p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 14px;
+  }
+
+  .script-box {
+    background: rgba(2,70,56,0.3);
+    border-left: 3px solid var(--leaf);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 18px;
+    margin: 12px 0;
+  }
+  .script-box .script-label {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 8px;
+  }
+  .script-box p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.9);
+    font-style: italic;
+    margin: 0;
+  }
+
+  .screenshot-placeholder {
+    background: rgba(255,255,255,0.03);
+    border: 2px dashed rgba(254,209,65,0.3);
+    border-radius: 12px;
+    padding: 32px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .screenshot-placeholder .ph-icon { font-size: 32px; margin-bottom: 8px; }
+  .screenshot-placeholder .ph-title {
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 700;
+    color: var(--yellow);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .screenshot-placeholder .ph-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .tip-box {
+    background: rgba(254,209,65,0.08);
+    border: 1px solid rgba(254,209,65,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip-box .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .tip-box .tip-text { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+  .tip-box .tip-text strong { color: var(--yellow); }
+
+  .warning-box {
+    background: rgba(255,105,0,0.08);
+    border: 1px solid rgba(255,105,0,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .warning-box .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .warning-box .tip-text { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+  .warning-box .tip-text strong { color: var(--orange); }
+
+  /* ─── VALUE GRID ─── */
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 700px) { .value-grid { grid-template-columns: 1fr; } }
+  .value-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s;
+  }
+  .value-card:hover {
+    border-color: var(--leaf);
+    background: rgba(116,170,80,0.07);
+    transform: translateY(-2px);
+  }
+  .value-card .vc-icon { font-size: 24px; margin-bottom: 10px; }
+  .value-card .vc-title {
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .value-card .vc-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+  .value-card .vc-stat {
+    margin-top: 10px;
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--yellow);
+  }
+
+  /* ─── CHECKLIST ─── */
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li .check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(116,170,80,0.2);
+    border: 1.5px solid var(--leaf);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--leaf);
+    margin-top: 2px;
+  }
+
+  /* ─── OBJECTION TABLE ─── */
+  .obj-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .obj-table th {
+    background: var(--green);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    border-bottom: 2px solid rgba(116,170,80,0.3);
+  }
+  .obj-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.8);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .obj-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .obj-table tr:hover td { background: rgba(116,170,80,0.05); }
+  .obj-table .objection { color: rgba(255,150,100,0.9); font-style: italic; }
+  .obj-table .response { color: rgba(255,255,255,0.85); }
+
+  /* ─── TABS (Quick Nav) ─── */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    padding: 0;
+    list-style: none;
+    position: sticky;
+    top: 0;
+    background: var(--dark);
+    padding: 16px 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-tabs a {
+    display: block;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Red Hat Display', sans-serif;
+    text-decoration: none;
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.15s;
+  }
+  .nav-tabs a:hover, .nav-tabs a.active {
+    background: var(--green);
+    color: var(--yellow);
+    border-color: var(--leaf);
+  }
+
+  /* ─── ROI CALCULATOR ─── */
+  .roi-box {
+    background: linear-gradient(135deg, rgba(2,70,56,0.5), rgba(37,92,78,0.3));
+    border: 1px solid rgba(116,170,80,0.3);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .roi-box h3 {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .roi-box p { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+  .roi-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 600px) { .roi-inputs { grid-template-columns: 1fr; } }
+  .roi-input-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+  }
+  .roi-input-group input {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--white);
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .roi-input-group input:focus { border-color: var(--leaf); }
+  .roi-result {
+    background: rgba(254,209,65,0.1);
+    border: 1px solid rgba(254,209,65,0.25);
+    border-radius: 10px;
+    padding: 18px 22px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .roi-result-item .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .roi-result-item .value { font-family: 'Red Hat Display', sans-serif; font-size: 26px; font-weight: 900; color: var(--yellow); }
+  .roi-result-item .per { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-tracker {
+    display: flex;
+    gap: 0;
+    margin-bottom: 32px;
+  }
+  .progress-seg {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    margin: 0 2px;
+  }
+
+  /* ─── FOOTER ─── */
+  .page-footer {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 32px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+  .footer-brand {
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--leaf);
+  }
+
+  /* ─── QUICK REF GRID ─── */
+  .quick-ref-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 700px) { .quick-ref-grid { grid-template-columns: 1fr; } }
+
+  /* general spacing helpers */
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">
+    <span class="dot"></span>
+    Sales Training — Demo Guide
+  </div>
+  <h1>Actionstep <span>Legal Accounting</span><br>3–4 Minute Overview Demo</h1>
+  <p class="header-sub">A structured guide for SDRs and AEs to confidently deliver a pain-led, value-driven Legal Accounting demo that earns a full discovery — whether sold standalone or alongside Practice Management.</p>
+  <div class="header-meta">
+    <div class="meta-pill"><span class="icon">⏱</span> Target: 3–4 minutes</div>
+    <div class="meta-pill"><span class="icon">🎯</span> Goal: Earn a Discovery Call</div>
+    <div class="meta-pill"><span class="icon">👥</span> Audience: Managing Partners, Controllers, Firm Admins</div>
+    <div class="meta-pill"><span class="icon">📋</span> 5 Demo Stops</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- NAV -->
+  <ul class="nav-tabs">
+    <li><a href="#why">Why This Demo</a></li>
+    <li><a href="#framework">Demo Framework</a></li>
+    <li><a href="#script">Step-by-Step Script</a></li>
+    <li><a href="#features">Feature Deep Dives</a></li>
+    <li><a href="#roi">ROI Calculator</a></li>
+    <li><a href="#objections">Objection Handling</a></li>
+    <li><a href="#checklist">Pre-Demo Checklist</a></li>
+  </ul>
+
+  <!-- WHY -->
+  <div id="why">
+    <div class="section-label">
+      <span class="num">0</span>
+      <h2>The Purpose of a Legal Accounting 3–4 Min Demo</h2>
+      <span class="tag">Context</span>
+    </div>
+
+    <div class="card">
+      <p>This demo is <strong style="color:var(--white)">not a features tour</strong>. It's a proof point. Your goal is to make a law firm stakeholder feel the gap between what they're doing today and what's possible — and to make them say: <em style="color:var(--yellow)">"We need to see more of this."</em></p>
+      <p class="mt-8">Legal Accounting lives at the top of funnel for two scenarios: <strong style="color:var(--white)">(1) standalone</strong> — the firm isn't using Actionstep PM and has generic accounting pain, and <strong style="color:var(--white)">(2) add-on</strong> — the firm already uses or is evaluating Actionstep PM and needs to understand how accounting integrates. Know which scenario you're in before you click anything.</p>
+    </div>
+
+    <div class="value-grid mt-16">
+      <div class="value-card">
+        <div class="vc-icon">⚖️</div>
+        <div class="vc-title">Lead with Trust</div>
+        <div class="vc-desc">Trust accounting compliance is the universal law firm fear. It's your hook for every audience — managing partners, controllers, and firm admins all feel this pain.</div>
+      </div>
+      <div class="value-card">
+        <div class="vc-icon">💡</div>
+        <div class="vc-title">Purpose-Built vs. Generic</div>
+        <div class="vc-desc">Every objection routes back to this. QuickBooks and Xero require workarounds for legal compliance. Actionstep requires none. Say it early and say it often.</div>
+      </div>
+      <div class="value-card">
+        <div class="vc-icon">📅</div>
+        <div class="vc-title">End with a Number</div>
+        <div class="vc-desc">Every demo closes with the ROI calculator. You need a dollar figure tied to their firm's billable hours sitting on the table when you ask for the next meeting.</div>
+      </div>
+    </div>
+
+    <div class="warning-box mt-16">
+      <span class="tip-icon">⚠️</span>
+      <div class="tip-text"><strong>Critical framing before you start:</strong> Do not open with "let me show you the general ledger." That is the fastest way to lose a lawyer. Open with their single biggest pain — trust reconciliation or uncaptured billable time — and build from there.</div>
+    </div>
+  </div>
+
+  <!-- FRAMEWORK -->
+  <div id="framework">
+    <div class="section-label">
+      <span class="num">1</span>
+      <h2>Demo Framework — The 5-Stop Flow</h2>
+      <span class="tag">Structure</span>
+    </div>
+
+    <div class="card">
+      <p>Flow your demo through these 5 stops in order. Each stop has a <strong style="color:var(--white)">pain hook</strong>, a <strong style="color:var(--white)">feature spotlight</strong>, and a <strong style="color:var(--white)">value statement</strong>. Always hit stops 1, 2, and 5. Compress or skip stops 3 and 4 based on the audience's stated priorities.</p>
+    </div>
+
+    <!-- Progress visual -->
+    <div class="progress-tracker mt-16">
+      <div class="progress-seg" style="background:var(--leaf)"></div>
+      <div class="progress-seg" style="background:var(--teal)"></div>
+      <div class="progress-seg" style="background:var(--steel)"></div>
+      <div class="progress-seg" style="background:var(--lightblue)"></div>
+      <div class="progress-seg" style="background:var(--yellow);opacity:0.8"></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:12px;">
+      <div class="value-card"><div class="vc-icon">⚖️</div><div class="vc-title">Stop 1</div><div class="vc-desc">Trust & Client Accounting</div></div>
+      <div class="value-card"><div class="vc-icon">⏱</div><div class="vc-title">Stop 2</div><div class="vc-desc">AI Time Capture & Timesheets</div></div>
+      <div class="value-card"><div class="vc-icon">📄</div><div class="vc-title">Stop 3</div><div class="vc-desc">Matter-Based Billing & Invoicing</div></div>
+      <div class="value-card"><div class="vc-icon">💳</div><div class="vc-title">Stop 4</div><div class="vc-desc">Online Payments & Collections</div></div>
+      <div class="value-card"><div class="vc-icon">💰</div><div class="vc-title">Stop 5</div><div class="vc-desc">ROI Moment & Next Steps</div></div>
+      <div class="value-card" style="border-color:rgba(254,209,65,0.3); background:rgba(254,209,65,0.05);">
+        <div class="vc-icon">🔀</div>
+        <div class="vc-title">If Add-On Sale</div>
+        <div class="vc-desc">Emphasize the PM integration story at stops 2 and 3 — time flows directly into billing, no re-entry.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <div id="script">
+    <div class="section-label">
+      <span class="num">2</span>
+      <h2>Step-by-Step Demo Script</h2>
+      <span class="tag">Core Deliverable</span>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <span class="tip-text"><strong>How to use this:</strong> The script blocks are suggested language — not a transcript. Internalize the flow and adapt to the pain the prospect has already told you about. The timestamps are targets, not hard stops.</span>
+    </div>
+
+    <div class="demo-flow mt-16">
+
+      <!-- STOP 1 -->
+      <div class="demo-step">
+        <div class="demo-step-time">
+          <span class="time-badge">0:00–1:00</span>
+          <span class="time-duration">~60 sec</span>
+        </div>
+        <div class="demo-step-content">
+          <div class="topic-tag">Lead With This</div>
+          <h3>Stop 1 — Trust & Client Accounting</h3>
+          <p>Navigate to the Trust module. This is your opening move for virtually every law firm conversation — trust compliance is the pain point that cuts across practice areas and firm sizes.</p>
+
+          <div class="script-box">
+            <div class="script-label">🎙 Suggested Script — The Hook</div>
+            <p>"Before I show you anything else, I want to show you what most firms tell me is their single biggest accounting headache — trust. If your firm holds client funds, you're required to do a three-way reconciliation every month: your bank statement, your internal records, and your individual client ledgers all have to match, perfectly. Most firms are doing this in spreadsheets. Some are using a QuickBooks workaround. Actionstep does it automatically."</p>
+          </div>
+
+          <p>Navigate to the three-way bank reconciliation screen. Walk through the reconciliation status overview.</p>
+
+          <div class="script-box">
+            <div class="script-label">🎙 Suggested Script — The Show</div>
+            <p>"Here's what that looks like in Actionstep. The system automatically reconciles your bank statement against your ledger and your individual client trust balances. Any discrepancy is flagged immediately — not discovered at month end. Your team can also set up trust requests, where staff pre-enter pending transactions for partner approval before anything moves. Full audit trail, built-in compliance for every North American jurisdiction."</p>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">🎯</span>
+            <span class="tip-text"><strong>Key talking point:</strong> If they say "we use QuickBooks for trust" — that's your opening. QuickBooks has no native three-way trust reconciliation. Every workaround they've built is a compliance liability. Ask how long their month-end reconciliation takes today.</span>
+          </div>
+
+          <div class="screenshot-placeholder">
+            <div class="ph-icon">⚖️</div>
+            <div class="ph-title">SCREENSHOT NEEDED: Trust Reconciliation Dashboard</div>
+            <div class="ph-desc">Show the three-way reconciliation status screen with bank balance, ledger balance, and client trust ledger summary. Highlight the discrepancy flag and audit trail. Source: Actionstep demo environment.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 2 -->
+      <div class="demo-step">
+        <div class="demo-step-time">
+          <span class="time-badge">1:00–1:50</span>
+          <span class="time-duration">~50 sec</span>
+        </div>
+        <div class="demo-step-content">
+          <div class="topic-tag">Revenue Recovery</div>
+          <h3>Stop 2 — AI Time Capture & Timesheets</h3>
+          <p>Navigate to the time capture view. This stop is your revenue story — the tangible dollar impact attorneys experience immediately after go-live.</p>
+
+          <div class="script-box">
+            <div class="script-label">🎙 Suggested Script</div>
+            <p>"The second thing I want to show you is time capture — because this is where most firms are quietly losing money every day. Research consistently shows that attorneys lose between 10 and 20 percent of billable time simply because they can't remember what they did earlier that day. Actionstep's AI time suggestions change that. As attorneys work — opening documents, sending emails, completing tasks — the system is tracking that activity and pre-filling time entry suggestions throughout the day."</p>
+          </div>
+
+          <p>Show the AI time suggestion panel and demonstrate stopping a timer — the system pre-fills matter, description, billing rate, and billing settings.</p>
+
+          <div class="script-box">
+            <div class="script-label">🎙 Suggested Script — The Detail</div>
+            <p>"When an attorney stops a timer, AI pre-populates everything — the matter, the description, the billing rate, whether it's billable or non-billable. They just review and click save. And for attorneys who forget to run timers at all, the timesheet view shows them a color-coded picture of their day: how much has been captured, how much is still unaccounted for. It's a gentle reminder system that catches what would otherwise be lost."</p>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <span class="tip-text"><strong>Add-on sale angle:</strong> If this is a PM + Accounting conversation, point out that when a task is completed in Practice Management, a time entry is automatically created in Legal Accounting. The systems share the same data — there's no sync, no export, no re-entry.</span>
+          </div>
+
+          <div class="screenshot-placeholder">
+            <div class="ph-icon">⏱</div>
+            <div class="ph-title">SCREENSHOT NEEDED: AI Time Suggestions & Timesheet View</div>
+            <div class="ph-desc">Show the daily timesheet view with color-coded time captured vs. gaps, alongside the AI time suggestion panel with pre-filled entries. Source: Actionstep demo environment.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 3 -->
+      <div class="demo-step">
+        <div class="demo-step-time">
+          <span class="time-badge">1:50–2:30</span>
+          <span class="time-duration">~40 sec</span>
+        </div>
+        <div class="demo-step-content">
+          <div class="topic-tag">Billing Efficiency</div>
+          <h3>Stop 3 — Matter-Based Billing & Invoicing</h3>
+          <p>Navigate to the billing module. Show the invoice generation flow from time entries to approved invoice. This stop is most valuable for firm administrators and controllers — compress it if the managing partner is your primary audience.</p>
+
+          <div class="script-box">
+            <div class="script-label">🎙 Suggested Script</div>
+            <p>"Third stop — billing. In Actionstep, billing is directly connected to the work. When it's time to invoice, the system pulls in all approved time entries, expenses, and trust balances for that matter — no exporting from your PM tool into QuickBooks, no manual reconciliation between systems. You generate a pre-bill, it goes to the partner for review, they approve it, and the invoice posts automatically."</p>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">👀</span>
+            <span class="tip-text"><strong>What to show:</strong> The pre-bill draft screen, the approval workflow, flexible fee arrangements (hourly / fixed / retainer / contingency toggles), and the final invoice preview. If they mentioned a specific billing model in your pre-call research, show that fee type.</span>
+          </div>
+
+          <div class="screenshot-placeholder">
+            <div class="ph-icon">📄</div>
+            <div class="ph-title">SCREENSHOT NEEDED: Pre-Bill Draft & Invoice Approval Screen</div>
+            <div class="ph-desc">Show the pre-bill generation screen with time entries, fee arrangement selector, and the approval workflow queue. Source: Actionstep demo environment.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 4 -->
+      <div class="demo-step">
+        <div class="demo-step-time">
+          <span class="time-badge">2:30–3:00</span>
+          <span class="time-duration">~30 sec</span>
+        </div>
+        <div class="demo-step-content">
+          <div class="topic-tag">Cash Flow</div>
+          <h3>Stop 4 — Online Payments & Collections</h3>
+          <p>This stop is optional but high-impact. Skip it if you're running short on time. Include it if the prospect mentioned slow collections or chasing invoices in pre-call research.</p>
+
+          <div class="script-box">
+            <div class="script-label">🎙 Suggested Script</div>
+            <p>"One thing most law firms don't think about when they're evaluating accounting software is collections. Actionstep has a built-in online payment portal — clients receive an invoice, click a secure link, and pay by card, ACH, or set up a payment plan. The system also sends automated payment reminders so your team isn't making manual follow-up calls. Average days-to-payment drops significantly for firms that turn this on."</p>
+          </div>
+
+          <div class="screenshot-placeholder">
+            <div class="ph-icon">💳</div>
+            <div class="ph-title">SCREENSHOT NEEDED: Client Payment Portal & Debtor Aging Report</div>
+            <div class="ph-desc">Show the client-facing payment link view and the firm-side debtor aging/AR report dashboard. Source: Actionstep demo environment or marketing materials.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 5 -->
+      <div class="demo-step">
+        <div class="demo-step-time">
+          <span class="time-badge">3:00–4:00</span>
+          <span class="time-duration">~60 sec</span>
+        </div>
+        <div class="demo-step-content">
+          <div class="topic-tag">Close the Demo</div>
+          <h3>Stop 5 — The ROI Moment & The Ask</h3>
+          <p>Pull back from the screen. This is the moment where you stop showing software and start talking money. Use the live ROI calculator in Section 4 of this guide. Do the math with their numbers.</p>
+
+          <div class="script-box">
+            <div class="script-label">🎙 Suggested Script — The Setup</div>
+            <p>"What you've seen today is just the surface — trust compliance, AI-powered time capture, connected billing, and client payments. All in one system, purpose-built for law firms. No duct tape, no QuickBooks sync that breaks, no spreadsheet reconciliation at month end. Before I ask you a question, I want to show you something quickly."</p>
+          </div>
+
+          <p>Open the ROI calculator below. Ask them: "How many attorneys do you have, and what's the average hourly rate?" Enter their numbers live.</p>
+
+          <div class="script-box">
+            <div class="script-label">🎙 The ROI Moment</div>
+            <p>"If Actionstep's AI time capture helped each of your attorneys recover just 2 more billable hours per week — which is a conservative estimate based on what firms typically see in the first 90 days — that's [THEIR NUMBER] in additional revenue per year. Not theoretical. Firms see this within the first quarter. That's what we're comparing against the cost of the platform."</p>
+          </div>
+
+          <div class="script-box">
+            <div class="script-label">🎙 The Ask</div>
+            <p>"I'd love to spend 45 minutes going deeper — walking through your specific billing model, your current trust workflow, and what an implementation would actually look like for your firm. Would that be worth your time?"</p>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-icon">⭐</span>
+            <span class="tip-text"><strong>After they say yes:</strong> Book it on the spot. Don't send a scheduling link. Offer two slots: "I have Tuesday at 10 or Thursday at 2 — which works better?" Reduce friction to zero. Before you hang up, ask who else at the firm should be on that call — controller, firm admin, managing partner.</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /demo-flow -->
+  </div>
+
+  <!-- FEATURES -->
+  <div id="features">
+    <div class="section-label">
+      <span class="num">3</span>
+      <h2>Feature Deep Dives — Know Your Ammo</h2>
+      <span class="tag">Reference</span>
+    </div>
+
+    <p style="font-size:14px; color:rgba(255,255,255,0.6); margin-bottom:20px;">You won't cover all of these in a 4-min demo. But know them cold so you can pivot without hesitation when a prospect asks a specific question or digs in on a capability.</p>
+
+    <div class="quick-ref-grid">
+
+      <div class="card">
+        <div class="card-title">⚖️ Trust & Client Accounting</div>
+        <ul>
+          <li>Three-way bank reconciliation — bank statement, internal ledger, and individual client trust ledgers always in sync</li>
+          <li>Trust requests — staff pre-enter pending transactions for partner review before execution</li>
+          <li>Trust templates — jurisdiction-compliant documentation with firm branding</li>
+          <li>Pay bill from trust/retainer — automatically applies funds to invoices with configurable rules</li>
+          <li>General retainer management with automatic top-up when balances drop</li>
+          <li>Built-in IOLTA compliance for all North American jurisdictions</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⏱ Time & Expense Capture</div>
+        <ul>
+          <li>Timers startable from any screen — multiple simultaneous timers supported</li>
+          <li>AI time suggestions — activity-based prompts auto-fill time entries throughout the day</li>
+          <li>AI auto-fill on timer stop — matter, description, billing rate, and settings pre-populated</li>
+          <li>Daily and monthly timesheet views with progress indicators for billable vs. unaccounted time</li>
+          <li>Activity codes — pre-configured codes auto-fill descriptions and rates for common tasks</li>
+          <li>Expense tracking at matter level with client reimbursable categorization</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📄 Matter-Based Billing</div>
+        <ul>
+          <li>Fee arrangements: hourly, fixed fee, retainer, contingency, blended — all supported</li>
+          <li>Pre-bill drafts with partner approval workflow before invoices post</li>
+          <li>Split and consolidated billing — multiple clients on one matter or multiple matters on one invoice</li>
+          <li>Flexible invoice templates customizable to client and compliance requirements</li>
+          <li>WIP alerts when fixed fee quotes are being approached or exceeded</li>
+          <li>Bulk billing — generate and send invoices across all matters in a single batch</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💳 Online Payments & Collections</div>
+        <ul>
+          <li>Secure client payment portal — card, ACH, and recurring payment plans supported</li>
+          <li>Automated payment reminders — configurable sequences eliminate manual follow-up</li>
+          <li>Real-time debtor aging reports and AR dashboard</li>
+          <li>Trust replenishment requests via the payment portal</li>
+          <li>Payment links embeddable in invoices — one click from client email to payment</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Financial Reporting</div>
+        <ul>
+          <li>100+ built-in reports including WIP, AR aging, P&L, trust balances, and productivity statements</li>
+          <li>Real-time dashboard — no waiting for month-end reports from your accountant</li>
+          <li>Partner productivity reports — billable hours, collected revenue, and realization rates per attorney</li>
+          <li>Custom report builder — create and save firm-specific views</li>
+          <li>Export to PDF, Excel, or CSV; schedule automated delivery to stakeholders</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔗 Practice Management Integration</div>
+        <ul>
+          <li>When sold together with PM: time entries flow automatically from matter management into billing — no export, no sync, no re-entry</li>
+          <li>Task completion in PM auto-creates a time entry in Legal Accounting (pre-filled)</li>
+          <li>Matter data (contacts, parties, practice area) shared across both platforms in real time</li>
+          <li>Trust requests linked to specific matters for complete audit trail across both systems</li>
+          <li>Single login, unified reporting — one source of truth for the entire firm</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ROI CALCULATOR -->
+  <div id="roi">
+    <div class="section-label">
+      <span class="num">4</span>
+      <h2>Live ROI Calculator — Use This in the Demo</h2>
+      <span class="tag">Interactive</span>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <span class="tip-text"><strong>How to use this:</strong> During or after your demo, pull up this calculator and ask the prospect their numbers. Do the math live in front of them. It transforms an abstract value proposition into a concrete dollar figure tied to their specific firm — and it's the strongest close you have.</span>
+    </div>
+
+    <div class="roi-box mt-16">
+      <h3>Billable Time Recovery Calculator</h3>
+      <p>Based on AI-powered time capture recovering a conservative 2 additional billable hours per attorney per week — within 90 days of go-live.</p>
+
+      <div class="roi-inputs">
+        <div class="roi-input-group">
+          <label>Number of Attorneys</label>
+          <input type="number" id="attorneys" value="10" min="1" oninput="calcROI()">
+        </div>
+        <div class="roi-input-group">
+          <label>Avg. Hourly Rate ($)</label>
+          <input type="number" id="rate" value="300" min="50" oninput="calcROI()">
+        </div>
+        <div class="roi-input-group">
+          <label>Billable Weeks / Year</label>
+          <input type="number" id="weeks" value="48" min="20" max="52" oninput="calcROI()">
+        </div>
+      </div>
+
+      <div class="roi-result" id="roiResult">
+        <div class="roi-result-item">
+          <div class="label">Per Attorney / Year</div>
+          <div class="value" id="perAtty">$28,800</div>
+          <div class="per">2 hrs/wk × 48 weeks</div>
+        </div>
+        <div class="roi-result-item">
+          <div class="label">Total Firm Recovery</div>
+          <div class="value" id="firmTotal">$288,000</div>
+          <div class="per">Annual potential</div>
+        </div>
+        <div class="roi-result-item">
+          <div class="label">3-Year Value</div>
+          <div class="value" id="threeYear">$864,000</div>
+          <div class="per">Not including firm growth</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box mt-16">
+      <span class="tip-icon">🏆</span>
+      <span class="tip-text"><strong>The close line that works:</strong> "That number on the screen is what your firm is likely leaving on the table every year. Actionstep's cost is [X]. It pays for itself before the end of the first quarter for most firms we work with. What would it mean for your firm to capture even half of that?"</span>
+    </div>
+  </div>
+
+  <!-- OBJECTIONS -->
+  <div id="objections">
+    <div class="section-label">
+      <span class="num">5</span>
+      <h2>Common Demo Objections</h2>
+      <span class="tag">Prep</span>
+    </div>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table class="obj-table">
+        <thead>
+          <tr>
+            <th style="width:40%">Objection</th>
+            <th>Response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="objection">"We're happy with QuickBooks."</td>
+            <td class="response">Validate, then flip: "I hear that — most firms we talk to say the same thing right up until they see what trust reconciliation looks like inside Actionstep. Can I ask how your team handles three-way trust today? What does that process take — time-wise — at month end?" Let them tell you their pain.</td>
+          </tr>
+          <tr>
+            <td class="objection">"We have a bookkeeper who handles all of this."</td>
+            <td class="response">"That's great — and Actionstep makes your bookkeeper dramatically more efficient and removes the compliance risk from their shoulders. Right now they're probably spending hours on trust reconciliation and manual billing workflows. We can get that down to a fraction of the time. Would it be worth your bookkeeper seeing what that looks like?"</td>
+          </tr>
+          <tr>
+            <td class="objection">"It looks too complicated."</td>
+            <td class="response">"You're right that it's a complete legal accounting platform — not a stripped-down app. But your attorneys barely interact with the accounting side at all. They run timers and approve time entries. The complexity lives with your admin team, and the system does most of the heavy lifting for them. The learning curve is much shorter than it looks."</td>
+          </tr>
+          <tr>
+            <td class="objection">"What does this cost?"</td>
+            <td class="response">Deflect gracefully: "I want to price this accurately for your firm's size, practice mix, and whether PM is part of the conversation. Can we spend 45 minutes in a discovery first? Once I understand your situation, I can give you a number that actually means something — not a ballpark that may not apply to you."</td>
+          </tr>
+          <tr>
+            <td class="objection">"We'd have to migrate all our data."</td>
+            <td class="response">"Our implementation team handles data migration as part of the onboarding process — including trust account history and open matters. We do this with firms like yours every week. What does your current data look like — are you primarily in QuickBooks, or is it spread across multiple tools?"</td>
+          </tr>
+          <tr>
+            <td class="objection">"We already have Clio for PM — do we need Actionstep too?"</td>
+            <td class="response">"This is actually our most common conversation. How reliable is the Clio-to-QuickBooks sync today? Most firms tell us it requires weekly manual cleanup to stay in balance. Actionstep eliminates that problem entirely — because PM and accounting are the same system. No sync. No gap. No reconciliation between two vendors."</td>
+          </tr>
+          <tr>
+            <td class="objection">"We're a small firm — is this built for us?"</td>
+            <td class="response">"Legal Accounting works well from 3-attorney firms all the way to 100+. The sweet spot is firms that are serious about compliance and don't want to re-platform as they grow. How many attorneys are you today, and what does your growth look like over the next 2–3 years?"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div id="checklist">
+    <div class="section-label">
+      <span class="num">6</span>
+      <h2>Pre-Demo Prep Checklist</h2>
+      <span class="tag">Before You Click</span>
+    </div>
+
+    <div class="quick-ref-grid">
+      <div class="card">
+        <div class="card-title">✅ Know Your Audience</div>
+        <ul class="checklist">
+          <li><span class="check">✓</span>What accounting software are they currently using (QuickBooks, Xero, other)?</li>
+          <li><span class="check">✓</span>Do they hold client trust funds? If so, how are they reconciling today?</li>
+          <li><span class="check">✓</span>Who is in the room — managing partner, controller, firm admin, bookkeeper?</li>
+          <li><span class="check">✓</span>Is this a standalone sale or add-on to PM? Know your scenario before you start.</li>
+          <li><span class="check">✓</span>What's the firm's billing model — hourly, flat fee, contingency, mixed?</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✅ Demo Environment Ready</div>
+        <ul class="checklist">
+          <li><span class="check">✓</span>Log into the Actionstep Legal Accounting demo environment before the call</li>
+          <li><span class="check">✓</span>Have a trust account open with realistic ledger balances visible</li>
+          <li><span class="check">✓</span>Have a timesheet view ready with a mix of captured and uncaptured time</li>
+          <li><span class="check">✓</span>Have a pre-bill draft ready to walk through the approval flow</li>
+          <li><span class="check">✓</span>Know which stop to skip if you're running short on time (Skip Stop 4 first)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✅ Tailor Your Story</div>
+        <ul class="checklist">
+          <li><span class="check">✓</span>If they mentioned trust compliance pain → open with Stop 1 and go deep</li>
+          <li><span class="check">✓</span>If they mentioned billing inefficiency → lead with Stop 2 and stop 3</li>
+          <li><span class="check">✓</span>If it's an add-on conversation → emphasize the PM integration story throughout</li>
+          <li><span class="check">✓</span>If the managing partner is your audience → lead with revenue recovery (Stop 2)</li>
+          <li><span class="check">✓</span>Always end with the ROI calculator — it's your strongest close</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✅ After the Demo</div>
+        <ul class="checklist">
+          <li><span class="check">✓</span>Log the activity in Salesforce within 24 hours</li>
+          <li><span class="check">✓</span>If they agreed to discovery — book it on the spot before you hang up</li>
+          <li><span class="check">✓</span>Ask who else needs to be on the discovery call — controller, firm admin, managing partner</li>
+          <li><span class="check">✓</span>Send a follow-up email with the ROI calculation personalized to their numbers</li>
+          <li><span class="check">✓</span>Note specific features they reacted to — use those as your discovery call opener</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Final tip -->
+    <div class="tip-box mt-16">
+      <span class="tip-icon">🏆</span>
+      <div class="tip-text">
+        <strong>The One Thing to Remember:</strong> A great Legal Accounting demo doesn't show everything — it shows the one thing that makes the prospect realize their current system is costing them money. Find that thing in the first 60 seconds, lead with it, and close with the dollar number attached to fixing it. Your job is to earn the next conversation, not win the deal today.
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <span class="footer-brand">Actionstep</span>
+  <span>Sales Training Program · Legal Accounting · Demo Guide</span>
+  <span>Internal Use Only</span>
+</div>
+
+<script>
+function formatCurrency(num) {
+  if (num >= 1000000) return '$' + (num/1000000).toFixed(1) + 'M';
+  if (num >= 1000) return '$' + Math.round(num/1000) + 'K';
+  return '$' + num.toLocaleString();
+}
+
+function calcROI() {
+  const attorneys = parseInt(document.getElementById('attorneys').value) || 0;
+  const rate = parseInt(document.getElementById('rate').value) || 0;
+  const weeks = parseInt(document.getElementById('weeks').value) || 0;
+
+  // 2 additional billable hours per week per attorney
+  const perAtty = rate * 2 * weeks;
+  const firm = perAtty * attorneys;
+  const three = firm * 3;
+
+  document.getElementById('perAtty').textContent = formatCurrency(perAtty);
+  document.getElementById('firmTotal').textContent = formatCurrency(firm);
+  document.getElementById('threeYear').textContent = formatCurrency(three);
+
+  // Update the per-attorney label dynamically
+  document.querySelector('#roiResult .roi-result-item:first-child .per').textContent =
+    '2 hrs/wk × ' + weeks + ' weeks';
+}
+
+// Nav active state on scroll
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-tabs a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// Initialize ROI on load
+calcROI();
+</script>
+</body>
+</html>
